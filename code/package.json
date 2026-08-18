@@ -1,6 +1,6 @@
 {
   "name": "nn-runtime",
-  "version": "0.0.0",
+  "version": "0.1.0-alpha.1",
   "description": "Local-first candidate workspace with isolated Account Spaces.",
   "author": "NN",
   "private": true,
