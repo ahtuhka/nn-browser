@@ -1,0 +1,134 @@
+@import "../../external-surfaces/product-design-system.css";
+
+.login-gate {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  container-type: inline-size;
+  place-items: center;
+  overflow: auto;
+  padding: 24px;
+  background-color: var(--nn-bg);
+  background-image: var(--nn-grain-image);
+  background-size: var(--nn-grain-tile) var(--nn-grain-tile);
+  color: var(--nn-text);
+}
+
+.login-gate-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(240px, .95fr);
+  width: min(900px, 100%);
+  min-height: 540px;
+  overflow: hidden;
+  border: 1px solid var(--nn-border);
+  border-radius: var(--nn-radius-card);
+  background: var(--nn-surface);
+  box-shadow: var(--nn-shadow-medium);
+}
+
+.login-gate-form-pane {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 28px;
+  min-width: 0;
+  padding: clamp(28px, 5cqi, 54px);
+}
+
+.login-gate-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--nn-text-strong);
+  font: var(--nn-font-label);
+  font-weight: var(--nn-weight-semibold);
+}
+
+.login-gate-brand img { width: 30px; height: 30px; border-radius: 9px; }
+
+.login-gate-form {
+  display: grid;
+  align-content: center;
+  gap: 9px;
+  width: min(100%, 380px);
+  margin-inline: auto;
+}
+
+.login-gate-form header { display: grid; gap: 8px; margin-bottom: 18px; text-align: center; }
+.login-gate-form h1 { color: var(--nn-text-strong); font: var(--nn-font-title); }
+.login-gate-form header p { color: var(--nn-text-muted); font: var(--nn-font-body); }
+.login-gate-form label { margin-top: 5px; color: var(--nn-text-strong); font: var(--nn-font-label); font-weight: var(--nn-weight-semibold); }
+
+.login-gate-form > input,
+.login-gate-password {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--nn-border);
+  border-radius: var(--nn-radius-control);
+  background: var(--nn-surface);
+  color: var(--nn-text-strong);
+  transition: border-color var(--nn-motion-fast), box-shadow var(--nn-motion-fast);
+}
+
+.login-gate-form > input { padding: 0 13px; }
+.login-gate-form > input::placeholder { color: var(--nn-text-faint); }
+.login-gate-form > input:focus,
+.login-gate-password:focus-within { border-color: var(--nn-action); box-shadow: 0 0 0 3px var(--nn-focus-ring); outline: 0; }
+.login-gate-form > input[aria-invalid="true"],
+.login-gate-password[data-invalid] { border-color: var(--nn-danger); }
+
+.login-gate-password { display: grid; grid-template-columns: minmax(0, 1fr) 40px; align-items: center; }
+.login-gate-password input { width: 100%; min-width: 0; height: 40px; border: 0; outline: 0; padding: 0 4px 0 13px; background: transparent; color: inherit; }
+.login-gate-password button { display: grid; width: 34px; height: 34px; place-items: center; border: 0; border-radius: 9px; padding: 0; background: transparent; color: var(--nn-text-muted); }
+.login-gate-password button:hover { background: var(--nn-surface-muted); color: var(--nn-text-strong); }
+.login-gate-error { margin: -3px 0 1px; color: var(--nn-danger-text); font: var(--nn-font-caption); }
+.login-gate-submit { width: 100%; margin-top: 14px; }
+
+.login-gate-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--nn-text-faint);
+  font: var(--nn-font-caption);
+}
+.login-gate-note svg { flex: 0 0 auto; margin-top: 1px; color: var(--nn-success-text); }
+
+.login-gate-art {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: end;
+  overflow: hidden;
+  padding: 34px;
+  background: var(--nn-arc-ink);
+  color: var(--nn-arc-paper);
+}
+.login-gate-mascot {
+  align-self: center;
+  justify-self: center;
+  display: block;
+  width: min(100%, 330px);
+  aspect-ratio: 1;
+  border-radius: var(--nn-radius-pill);
+  background-image: var(--login-mascot-sprite);
+  background-position: var(--login-mascot-position);
+  background-repeat: no-repeat;
+  background-size: 800% 800%;
+}
+.login-gate-mascot[data-static="true"] { background-image: var(--login-mascot-static); background-position: center; background-size: contain; }
+.login-gate-art > div { display: grid; gap: 5px; }
+.login-gate-art strong { color: var(--nn-on-dark-text); font: var(--nn-font-heading); }
+.login-gate-art span { color: color-mix(in oklab, var(--nn-arc-paper) 78%, transparent); font: var(--nn-font-caption); }
+
+@container (max-width: 720px) {
+  .login-gate-card { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .login-gate-art { grid-row: 1; grid-template-columns: 130px minmax(0, 1fr); grid-template-rows: auto; align-items: center; min-height: 160px; padding: 20px 28px; }
+  .login-gate-mascot { width: 130px; }
+  .login-gate-form-pane { grid-row: 2; padding: 28px; }
+}
+
+@container (max-width: 460px) {
+  .login-gate { padding: 12px; }
+  .login-gate-card { border-radius: 14px; }
+  .login-gate-art { display: none; }
+  .login-gate-form-pane { min-height: calc(100% - 2px); padding: 22px 18px; }
+}

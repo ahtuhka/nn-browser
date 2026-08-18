@@ -1,0 +1,700 @@
+@font-face {
+  font-family: "Roboto Flex";
+  src: url("./assets/fonts/RobotoFlex-cyrillic-ext.woff2") format("woff2");
+  font-display: swap;
+  font-stretch: 25% 151%;
+  font-style: oblique 0deg 10deg;
+  font-weight: 100 1000;
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: "Roboto Flex";
+  src: url("./assets/fonts/RobotoFlex-cyrillic.woff2") format("woff2");
+  font-display: swap;
+  font-stretch: 25% 151%;
+  font-style: oblique 0deg 10deg;
+  font-weight: 100 1000;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Roboto Flex";
+  src: url("./assets/fonts/RobotoFlex-greek.woff2") format("woff2");
+  font-display: swap;
+  font-stretch: 25% 151%;
+  font-style: oblique 0deg 10deg;
+  font-weight: 100 1000;
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+
+@font-face {
+  font-family: "Roboto Flex";
+  src: url("./assets/fonts/RobotoFlex-vietnamese.woff2") format("woff2");
+  font-display: swap;
+  font-stretch: 25% 151%;
+  font-style: oblique 0deg 10deg;
+  font-weight: 100 1000;
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: "Roboto Flex";
+  src: url("./assets/fonts/RobotoFlex-latin-ext.woff2") format("woff2");
+  font-display: swap;
+  font-stretch: 25% 151%;
+  font-style: oblique 0deg 10deg;
+  font-weight: 100 1000;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Roboto Flex";
+  src: url("./assets/fonts/RobotoFlex-latin.woff2") format("woff2");
+  font-display: swap;
+  font-stretch: 25% 151%;
+  font-style: oblique 0deg 10deg;
+  font-weight: 100 1000;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Засечная пара к Roboto Flex — тот же Roboto, ветка Serif. Переменная ось opsz
+   8..144 закрывает все три роли (чтение, подзаголовок, заголовок) одним файлом:
+   рисунок подстраивается под кегль сам, потому что поверхности объявляют
+   font-optical-sizing: auto. Файлы лежат рядом в репозитории; наружу за
+   шрифтами приложение не ходит. Греческого сабсета у Roboto Serif нет — для
+   него остаётся системный запасной вариант. */
+@font-face {
+  font-family: "Roboto Serif";
+  src: url("./assets/fonts/RobotoSerif-cyrillic-ext.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100 900;
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: "Roboto Serif";
+  src: url("./assets/fonts/RobotoSerif-cyrillic.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100 900;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Roboto Serif";
+  src: url("./assets/fonts/RobotoSerif-vietnamese.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100 900;
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: "Roboto Serif";
+  src: url("./assets/fonts/RobotoSerif-latin-ext.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100 900;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Roboto Serif";
+  src: url("./assets/fonts/RobotoSerif-latin.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100 900;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Shantell Sans";
+  src: url("./assets/fonts/shantell-sans-cyrillic-ext-variable.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 300 800;
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: "Shantell Sans";
+  src: url("./assets/fonts/shantell-sans-cyrillic-variable.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 300 800;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Typography */
+  /* Одно семейство раньше делало всю работу: и подписи кнопок, и заголовки, и
+     длинный текст. Гротеск на всех ролях сразу — главная причина, по которой
+     интерфейс звучит казённо: у него нет второго голоса, поэтому нет и интонации.
+
+     Пара «гуманистический гротеск + текстовый сериф» — то самое структурное
+     решение, а не украшение. Sitka Text нарисована Мэтью Картером именно под
+     экран, у неё оптические размеры, настоящий курсив и полная кириллица, и она
+     уже стоит в Windows — ничего не грузим. Гротеск остаётся на управлении,
+     сериф забирает заголовки и длинное чтение. */
+  /* Sitka существует шестью оптическими размерами — это отдельные семейства, а не
+     одно масштабируемое. Крупные прорисованы теснее и тоньше, мелкие — шире и
+     контрастнее, ровно как в металлическом наборе. Берём три: текстовый на чтение,
+     подзаголовочный на 18-22px, заголовочный на 26px и выше. Это та самая
+     невидимая работа, которая не читается как приём, но из-за которой набор
+     выглядит сделанным, а не выставленным. */
+  --nn-font-sans: "Roboto Flex", Arial, sans-serif;
+  /* Три роли — одна гарнитура: оптический размер Roboto Serif меняет рисунок
+     сам. Georgia остаётся страховкой на случай, если файл шрифта не загрузился,
+     и для греческого, которого в Roboto Serif нет. */
+  --nn-font-serif: "Roboto Serif", Georgia, serif;
+  --nn-font-serif-subhead: "Roboto Serif", Georgia, serif;
+  --nn-font-serif-display: "Roboto Serif", Georgia, serif;
+  --nn-font-hand: "Shantell Sans", "Segoe Print", "Comic Sans MS", cursive;
+  --nn-font-mono: "Roboto Flex", Arial, sans-serif;
+  /* Девять ступеней. Шаг 1.08-1.22, без дыр: раньше между 26 и 18 не было ничего,
+     и поверхности придумывали 17/19/20/22 на глаз. --nn-type-display-* — для
+     крупных чисел-метрик, которые не заголовки и не текст.
+
+     Тело подросло с 14/22 до 15/24. Четырнадцать — это «плотный интерфейс» по
+     нижней границе, а здесь человек сидит часами; интерлиньяж 1.6 к тому же
+     единственная типографская мера, которая надёжно снижает усталость на длинном
+     тексте. Шкала осталась той же лестницей, сдвинулась только опора. */
+  --nn-type-display-size: 30px;
+  --nn-type-display-line: 36px;
+  --nn-type-page-title-size: 26px;
+  --nn-type-page-title-line: 34px;
+  --nn-type-headline-size: 22px;
+  --nn-type-headline-line: 30px;
+  --nn-type-section-title-size: 18px;
+  --nn-type-section-title-line: 25px;
+  --nn-type-body-lg-size: 17px;
+  --nn-type-body-lg-line: 27px;
+  --nn-type-body-size: 15px;
+  --nn-type-body-line: 24px;
+  /* Замер живого экрана: сорок два узла из пятидесяти девяти набраны ступенью
+     label, ещё шесть — caption. То есть кокпит собран не из «тела текста», а из
+     подписей, и поднимать надо было именно их — иначе правка тела не меняет
+     ничего. Тринадцать пунктов — это размер служебной пометки, а человек проводит
+     здесь часы. Ступени сдвинуты на один шаг вверх, пропорции лестницы целы. */
+  --nn-type-label-size: 14px;
+  --nn-type-label-line: 20px;
+  --nn-type-caption-size: 13px;
+  --nn-type-caption-line: 18px;
+  --nn-type-micro-size: 12px;
+  --nn-type-micro-line: 16px;
+  --nn-weight-regular: 400;
+  --nn-weight-medium: 500;
+  --nn-weight-semibold: 600;
+  --nn-weight-bold: 700;
+  --nn-weight-display: 800;
+  --nn-metric-stretch: 88%;
+  --nn-metric-tracking: -.03em;
+  --nn-metric-weight: 680;
+  /* Заголовки переходят на сериф целиком. Это самая заметная правка во всей
+     работе и она же самая содержательная: гротеск сообщает «система», сериф
+     сообщает «текст, который писал человек». Управление остаётся гротеском —
+     компетентность держится на нём, тепло приходит с заголовками. */
+  --nn-font-title: var(--nn-weight-semibold) var(--nn-type-page-title-size)/var(--nn-type-page-title-line) var(--nn-font-serif-display);
+  --nn-font-headline: var(--nn-weight-semibold) var(--nn-type-headline-size)/var(--nn-type-headline-line) var(--nn-font-serif-subhead);
+  --nn-font-heading: var(--nn-weight-semibold) var(--nn-type-section-title-size)/var(--nn-type-section-title-line) var(--nn-font-serif-subhead);
+  /* Длинное чтение: журнал, аналитика, разборы. Мера 66ch — верх диапазона, на
+     котором глаз ещё находит начало следующей строки без поиска. */
+  --nn-font-reading: var(--nn-weight-regular) var(--nn-type-body-lg-size)/var(--nn-type-body-lg-line) var(--nn-font-serif);
+  --nn-reading-measure: 66ch;
+  --nn-font-body: var(--nn-weight-regular) var(--nn-type-body-size)/var(--nn-type-body-line) var(--nn-font-sans);
+  --nn-font-label: var(--nn-weight-medium) var(--nn-type-label-size)/var(--nn-type-label-line) var(--nn-font-sans);
+  --nn-font-caption: var(--nn-weight-regular) var(--nn-type-caption-size)/var(--nn-type-caption-line) var(--nn-font-sans);
+
+  /* Spacing */
+  --nn-space-1: 4px;
+  --nn-space-2: 8px;
+  --nn-space-3: 12px;
+  --nn-space-4: 16px;
+  --nn-space-5: 20px;
+  --nn-space-6: 24px;
+  --nn-space-7: 28px;
+  --nn-space-8: 32px;
+  --nn-space-10: 40px;
+  --nn-space-12: 48px;
+  --nn-space-16: 64px;
+  --nn-space-control-gap: var(--nn-space-2);
+  --nn-space-field-gap: var(--nn-space-2);
+  --nn-space-content-gap: var(--nn-space-3);
+  --nn-space-group-gap: var(--nn-space-4);
+  --nn-space-section-gap: var(--nn-space-6);
+  --nn-space-surface-padding-y: var(--nn-space-5);
+  --nn-space-surface-padding-x: var(--nn-space-6);
+  --nn-space-panel-padding: var(--nn-space-4);
+  --nn-space-card-padding: var(--nn-space-3);
+  --nn-space-modal-padding: var(--nn-space-5);
+  --nn-space-modal-inset: var(--nn-space-7);
+  --nn-space-dense-gap: var(--nn-space-1);
+  --nn-space-dense-row-gap: var(--nn-space-2);
+  --nn-space-dense-padding: var(--nn-space-3);
+
+  /* Shape */
+  /* Скругления держим в «мягком, но не пузырчатом» диапазоне. Радиус выше ~20px
+     на прямоугольных контейнерах читается как игрушка: форма начинает спорить с
+     функцией. Диалог был 28px, герой — 32px; оба перешли порог. Теперь лестница
+     ровная, и прямые участки грани остаются видимыми на всех размерах. */
+  --nn-radius-control: 10px;
+  --nn-radius-tag: 7px;
+  --nn-radius-card: 13px;
+  --nn-radius-leaf: 13px 13px 13px 5px;
+  --nn-radius-dialog: 18px;
+  --nn-radius-hero: 20px;
+  --nn-radius-pill: 1000px;
+  /* Три ступени высоты интерактивных элементов. Раньше их было двадцать две,
+     включая 24-30px — по таким промахиваются на тачпаде и с тремором
+     (WCAG 2.5.8 требует минимум 24x24, 32 даёт комфортный запас). */
+  --nn-control-height-sm: 32px;
+  --nn-control-height: 38px;
+  --nn-control-height-lg: 44px;
+  --nn-icon-sm: 14px;
+  --nn-icon-md: 16px;
+  --nn-icon-lg: 20px;
+  --nn-icon-xl: 24px;
+  --nn-disabled-opacity: .46;
+
+  /* Color */
+  /* Нейтрали построены в OKLCH на оттенке 78-85° — это тон небелёной бумаги.
+     Раньше вся шкала стояла на 286-318° (сине-фиолетовый), то есть «серый» был
+     холодным по построению, а не по случайности. Ни один тон не берёт чистый
+     #FFF: подсвеченная белизна — главный источник усталости на долгой сессии,
+     и именно она отличает офисный экран от листа под лампой.
+     Хроматичность крупных плоскостей держим в пределах C .008-.023: этого хватает,
+     чтобы поверхность читалась тёплой, и мало, чтобы она начала быть цветной. */
+  /* ARC Raiders-inspired product accents. Keep these separate from outcome/provider colors. */
+  --nn-arc-ink: #1f150d;
+  --nn-arc-paper: #e3d8c3;
+  --nn-arc-amber: #e6ac52;
+  --nn-arc-amber-hover: #f0bb60;
+  --nn-arc-cyan: #4e97a2;
+  --nn-runtime-active: #26757e;
+  --nn-runtime-active-bg: #d0eef0;
+  --nn-runtime-active-foreground: #fefbf5;
+  --nn-bg: #f5efe4;
+  --nn-surface: #fefbf5;
+  --nn-surface-raised: #fffefa;
+  --nn-surface-elevated: #faf6ed;
+  --nn-surface-low: #f2ebde;
+  --nn-surface-container: #f4eee3;
+  --nn-surface-high: #eee5d8;
+  --nn-surface-highest: #e4dacb;
+  /* Исторические имена. Значения совпадали с ролями Material 3 в обеих темах,
+     то есть это были не отдельные тона, а вторые имена. Оставлены псевдонимами,
+     чтобы не переписывать 60+ мест; новый код берёт роли M3 выше. */
+  --nn-surface-light: var(--nn-surface-container);
+  --nn-surface-muted: var(--nn-surface-high);
+  /* Текст — тёмная умбра, а не чёрный. Контраст при этом НЕ снижен: 15.4:1 для
+     основного тона. Уют делается уменьшением контраста между поверхностями,
+     никогда — между текстом и фоном. */
+  --nn-text: #2b201a;
+  --nn-text-strong: #1d140e;
+  --nn-text-muted: #615348;
+  --nn-text-faint: #75675c;
+  --nn-text-disabled: #9f9489;
+  --nn-border: #d8cfc2;
+  --nn-border-hover: #9c8e7f;
+  --nn-border-strong: #756657;
+  --nn-border-soft: #e9e3d9;
+  --nn-action: #8c5316;
+  --nn-action-hover: #764106;
+  --nn-action-bg: #fbecd0;
+  --nn-action-rgb: 140 83 22;
+  --nn-action-fill: var(--nn-arc-amber);
+  --nn-action-fill-hover: var(--nn-arc-amber-hover);
+  --nn-action-foreground: var(--nn-arc-ink);
+  --nn-action-outline: #8b5b00;
+  --nn-accent: #8b5b00;
+  --nn-accent-hover: #6f4700;
+  --nn-accent-foreground: var(--nn-action-foreground);
+  --nn-accent-subtle: #fff0cf;
+  --nn-results-action-accent: #8b5b00;
+  --nn-results-action-accent-hover: #6f4700;
+  --nn-start-action: var(--nn-arc-amber);
+  --nn-start-action-hover: var(--nn-arc-amber-hover);
+  /* Состояния — земляные, а не сигнальные. Оттенок сохранён (красный остаётся
+     красным), снята только избыточная насыщенность: у прежнего danger C .158,
+     у route-bad — .209. Выше C ~.16 цвет начинает читаться как леденец и,
+     по данным о насыщенности и доверии, снижает воспринимаемую надёжность. */
+  --nn-danger: #b14a4b;
+  --nn-danger-bg: #ffdeda;
+  --nn-danger-text: #8e3033;
+  --nn-danger-foreground: #fffefa;
+  --nn-success: #6f9762;
+  --nn-success-bg: #ddeed8;
+  --nn-success-text: #416639;
+  --nn-success-foreground: var(--nn-arc-ink);
+  --nn-warning: #d08c4c;
+  --nn-warning-bg: #fce3c9;
+  --nn-warning-text: #884c15;
+  --nn-warning-foreground: var(--nn-arc-ink);
+  --nn-topbar-bg: #fefbf5;
+  --nn-topbar-text: #2b201a;
+  --nn-topbar-muted: #615348;
+  --nn-topbar-hover: #eee5d8;
+  --nn-topbar-warning: #7d4a0e;
+  --nn-resume-primary-bg: #2a211a;
+  --nn-resume-used-bg: #4a4038;
+  --nn-resume-ignored-bg: #786c60;
+  --nn-on-dark-text: #fdf9f2;
+  --nn-tooltip-on-dark-bg: #2a211a;
+  --nn-special: var(--nn-accent);
+  --nn-special-bg: var(--nn-accent-subtle);
+  --nn-collection: var(--nn-runtime-active);
+  --nn-collection-bg: var(--nn-runtime-active-bg);
+  --nn-analytics: #8c5316;
+  --nn-analytics-bg: #f8e2b4;
+  --nn-responses: var(--nn-arc-ink);
+  --nn-responses-bg: var(--nn-arc-paper);
+  --nn-route-good: #416639;
+  --nn-route-good-fill: #6f9762;
+  --nn-route-good-bg: #ddeed8;
+  --nn-route-good-foreground: var(--nn-arc-ink);
+  --nn-route-meh: #884c15;
+  --nn-route-meh-fill: #d08c4c;
+  --nn-route-meh-bg: #fce3c9;
+  --nn-route-meh-foreground: var(--nn-arc-ink);
+  --nn-route-bad: #984334;
+  --nn-route-bad-fill: #cf6e58;
+  --nn-route-bad-bg: #ffded7;
+  --nn-route-bad-foreground: var(--nn-arc-ink);
+  --nn-route-error: #7b1f2e;
+  --nn-route-error-fill: var(--nn-danger);
+  --nn-route-error-bg: var(--nn-danger-bg);
+  --nn-route-error-foreground: var(--nn-danger-foreground);
+  /* Ряды графика активности. Нецелевая графика требует 3:1 к фону (WCAG 1.4.11),
+     поэтому светлая и тёмная тема берут разные тона одного оттенка. */
+  --nn-timeline-view: #428b9f;
+  --nn-timeline-response: #8364a5;
+  --nn-timeline-interest: #a4813b;
+  --nn-timeline-session: #53895c;
+  --nn-overlay: rgb(43 32 26 / 54%);
+  --nn-modal-overlay: var(--nn-overlay);
+  --nn-modal-backdrop-filter: none;
+  --nn-alpha-quiet: 4%;
+  --nn-alpha-hover: 8%;
+  --nn-alpha-selected: 12%;
+  --nn-alpha-focus: 24%;
+  --nn-alpha-border: 32%;
+  /* WCAG 1.4.11 требует 3:1 для индикатора фокуса. Янтарь под 42% альфы давал 1.34:1,
+     и даже полностью непрозрачный даёт только 2.00 — поэтому тон затемнён. */
+  --nn-focus-ring: #b37429;
+  --nn-surface-contrast: #241a12;
+
+  /* Effects */
+  /* Тень окрашена в тёплую умбру (было rgb(19 9 24) — холодный фиолетово-чёрный).
+     Тень от тёплого света не бывает синей; серо-фиолетовое пятно под карточкой
+     и есть та деталь, из-за которой тёплая палитра всё равно кажется офисной.
+     Иерархию ведёт граница, тень добавляется только там, где слой реально
+     перекрывает другой. */
+  --nn-shadow-umbra: 58 42 28;
+  --nn-shadow-hairline: 0 0 0 1px rgb(58 42 28 / 7%), 0 1px 2px rgb(58 42 28 / 5%);
+  --nn-shadow-hairline-hover: 0 0 0 1px rgb(58 42 28 / 11%), 0 6px 16px rgb(58 42 28 / 8%);
+  --nn-shadow-light: 0 2px 6px rgb(58 42 28 / 6%), 0 10px 28px rgb(58 42 28 / 7%);
+  --nn-shadow-medium: 0 3px 10px rgb(58 42 28 / 8%), 0 18px 44px rgb(58 42 28 / 12%);
+  --nn-shadow-dialog: 0 6px 18px rgb(58 42 28 / 12%), 0 30px 80px rgb(58 42 28 / 22%);
+  --nn-shadow-small: var(--nn-shadow-hairline);
+  --nn-shadow-button: var(--nn-shadow-light);
+
+  /* Layering */
+  --nn-z-sticky: 20;
+  --nn-z-backdrop: 50;
+  --nn-z-dialog: 51;
+  --nn-z-popover: 1000;
+  --nn-z-tooltip: 1200;
+  --nn-z-sonner: 1300;
+
+  /* Кривые из спецификации Material 3.
+     standard          — смена цвета, состояния, мелкие перемещения
+     emphasized        — появление и уход поверхностей: диалоги, панели, этажи
+     emphasized-in     — уход за край экрана (разгон без торможения)
+     Раньше здесь стоял easeOutExpo под именем «expressive», и его не использовали
+     ни разу: весь бюджет движения был 120-220мс, то есть только M3 short. */
+  --nn-motion-fast: 120ms cubic-bezier(.2, 0, 0, 1);
+  --nn-motion-base: 180ms cubic-bezier(.2, 0, 0, 1);
+  --nn-motion-emphasized: 300ms cubic-bezier(.05, .7, .1, 1);
+  --nn-motion-emphasized-in: 240ms cubic-bezier(.3, 0, .8, .15);
+  /* Было 480мс. Рутинный переход длиннее ~400мс перестаёт читаться как спокойный
+     и начинает читаться как медленный: спокойствие — это «устоявшееся», а не
+     «замедленное». Кривые везде тормозящие, отскока нет ни в одной: пружина с
+     перелётом — самый быстрый способ сделать взрослую палитру инфантильной. */
+  --nn-motion-long: 400ms cubic-bezier(.05, .7, .1, 1);
+  /* Старое имя оставлено псевдонимом, чтобы ничего не сломать. */
+  --nn-motion-expressive: var(--nn-motion-emphasized);
+
+  /* Материал. Одна статичная монохромная крупа поверх крупных плоскостей —
+     столько, чтобы плоскость перестала быть идеально ровной, и не столько,
+     чтобы её кто-то заметил раньше содержимого. Тайл 160px, feTurbulence
+     запечён в data-URI: анимированные фильтры стоят кадров, статичная картинка
+     кэшируется один раз. Ниже 2% — порог, за которым это уже текстура «под бумагу»,
+     то есть костюм, а не материал. */
+  /* Прозрачность запечена в сам тайл, а не выставлена через opacity на слое:
+     тогда крупа кладётся обычным background-image поверх background-color и не
+     требует ни лишнего узла, ни blend-mode, ни участия в порядке наложения.
+     Поверхность просто перестаёт быть математически ровной. */
+  --nn-grain-tile: 160px;
+  --nn-grain-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)' opacity='.032'/%3E%3C/svg%3E");
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  /* Тёмная тема — коричнево-чёрная (оттенок 62°), а не сине-чёрная. Прежняя шкала
+     стояла на 286°, и вместе с чистым #ffffff в роли text-strong давала ровно ту
+     «неоновую пещеру», которой тёмные темы и утомляют. Фон держим на L .186-.35:
+     не OLED-чёрный, иначе светлый текст начинает ореолить. */
+  --nn-bg: #18120d;
+  --nn-surface: #221b15;
+  --nn-surface-raised: #2b231d;
+  --nn-surface-elevated: #352d25;
+  --nn-surface-low: #110c08;
+  --nn-surface-container: #2b231d;
+  --nn-surface-high: #352d25;
+  --nn-surface-highest: #433931;
+  --nn-text: #e7e1d8;
+  --nn-text-strong: #f8f4ed;
+  --nn-text-muted: #b8b0a5;
+  --nn-text-faint: #988e83;
+  --nn-text-disabled: #71675d;
+  --nn-border: #483e36;
+  --nn-border-hover: #746659;
+  --nn-border-strong: #a19385;
+  --nn-border-soft: #312922;
+  --nn-action: #e7b86d;
+  --nn-action-hover: #f2cc86;
+  --nn-action-bg: #412e15;
+  --nn-action-rgb: 231 184 109;
+  --nn-action-fill: var(--nn-arc-amber-hover);
+  --nn-action-fill-hover: #f5c87c;
+  --nn-action-foreground: var(--nn-arc-ink);
+  --nn-action-outline: var(--nn-arc-amber-hover);
+  --nn-accent: #e7b86d;
+  --nn-accent-hover: #f2cc86;
+  --nn-accent-foreground: var(--nn-arc-ink);
+  --nn-accent-subtle: #412e15;
+  --nn-results-action-accent: #e7b86d;
+  --nn-results-action-accent-hover: #f2cc86;
+  --nn-start-action: var(--nn-arc-amber);
+  --nn-start-action-hover: var(--nn-arc-amber-hover);
+  --nn-danger: #ed8d87;
+  --nn-danger-bg: #4d2725;
+  --nn-danger-text: #fdb0a8;
+  --nn-danger-foreground: var(--nn-arc-ink);
+  --nn-success: #96c48c;
+  --nn-success-bg: #263822;
+  --nn-success-text: #b7deaf;
+  --nn-success-foreground: var(--nn-arc-ink);
+  --nn-warning: #e5ae6d;
+  --nn-warning-bg: #472f16;
+  --nn-warning-text: #f5cc96;
+  --nn-warning-foreground: var(--nn-arc-ink);
+  --nn-topbar-bg: #221b15;
+  --nn-topbar-text: #e7e1d8;
+  --nn-topbar-muted: #b8b0a5;
+  --nn-topbar-hover: #433931;
+  --nn-topbar-warning: #f5cc96;
+  --nn-resume-primary-bg: #1c1610;
+  --nn-resume-used-bg: #3d342c;
+  --nn-resume-ignored-bg: #6d6157;
+  --nn-on-dark-text: #f8f4ed;
+  --nn-tooltip-on-dark-bg: #1c1610;
+  --nn-route-good: #b7deaf;
+  --nn-route-good-fill: #96c48c;
+  --nn-route-good-bg: #263822;
+  --nn-route-good-foreground: var(--nn-arc-ink);
+  --nn-route-meh: #f5cc96;
+  --nn-route-meh-fill: #e5ae6d;
+  --nn-route-meh-bg: #472f16;
+  --nn-route-meh-foreground: var(--nn-arc-ink);
+  --nn-route-bad: #f3a491;
+  --nn-route-bad-fill: #d87f6a;
+  --nn-route-bad-bg: #4b2822;
+  --nn-route-bad-foreground: var(--nn-arc-ink);
+  --nn-route-error: #ffb2ba;
+  --nn-route-error-fill: var(--nn-danger);
+  --nn-route-error-bg: var(--nn-danger-bg);
+  --nn-route-error-foreground: var(--nn-danger-foreground);
+  --nn-timeline-view: #78bacd;
+  --nn-timeline-response: #b99dda;
+  --nn-timeline-interest: #e2c274;
+  --nn-timeline-session: #8fcd98;
+  --nn-runtime-active: #74b9bd;
+  --nn-runtime-active-bg: #16383b;
+  --nn-runtime-active-foreground: var(--nn-arc-ink);
+  --nn-collection: var(--nn-runtime-active);
+  --nn-collection-bg: var(--nn-runtime-active-bg);
+  --nn-analytics: #e7b86d;
+  --nn-analytics-bg: #40300f;
+  --nn-responses: var(--nn-arc-paper);
+  --nn-responses-bg: var(--nn-arc-ink);
+  --nn-overlay: rgb(14 10 7 / 64%);
+  --nn-alpha-quiet: 6%;
+  --nn-alpha-hover: 10%;
+  --nn-alpha-selected: 14%;
+  --nn-alpha-focus: 30%;
+  --nn-alpha-border: 38%;
+  --nn-focus-ring: #e3b166;
+  --nn-surface-contrast: #0d0906;
+  /* В тёмной теме зерно чуть плотнее: на тёмной плоскости та же амплитуда видна хуже. */
+  --nn-grain-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)' opacity='.05'/%3E%3C/svg%3E");
+  --nn-shadow-umbra: 0 0 0;
+  --nn-shadow-hairline: 0 0 0 1px rgb(247 238 226 / 7%), 0 1px 2px rgb(0 0 0 / 26%);
+  --nn-shadow-hairline-hover: 0 0 0 1px rgb(247 238 226 / 11%), 0 8px 18px rgb(0 0 0 / 34%);
+  --nn-shadow-light: 0 2px 6px rgb(0 0 0 / 22%), 0 10px 28px rgb(0 0 0 / 26%);
+  --nn-shadow-medium: 0 3px 10px rgb(0 0 0 / 28%), 0 18px 44px rgb(0 0 0 / 36%);
+  --nn-shadow-dialog: 0 6px 18px rgb(0 0 0 / 34%), 0 30px 80px rgb(0 0 0 / 46%);
+}
+
+:where(html, body, #root) {
+  font-family: var(--nn-font-sans);
+  font-optical-sizing: auto;
+  font-size-adjust: from-font;
+  font-synthesis: none;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+/* Крупа кладётся на холст: тайл поверх заливки, размер фиксирован, повтор обычный.
+   Класс, а не глобальное правило, — чтобы зерно лежало на одной плоскости на окно,
+   а не копилось слоями на каждой вложенной карточке. */
+.nn-paper {
+  background-image: var(--nn-grain-image);
+  background-size: var(--nn-grain-tile) var(--nn-grain-tile);
+  background-repeat: repeat;
+}
+
+/* Материал — украшение, а не носитель смысла: в режимах повышенного контраста,
+   системных цветов и на печати он снимается целиком. */
+@media (prefers-contrast: more) {
+  :root { --nn-grain-image: none; }
+}
+@media (forced-colors: active) {
+  :root { --nn-grain-image: none; }
+}
+@media print {
+  :root { --nn-grain-image: none; }
+}
+
+/* Ни один переход в системе не длиннее 400мс и не имеет отскока, но при
+   включённом «уменьшить движение» остаётся только смена прозрачности. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --nn-motion-fast: 1ms linear;
+    --nn-motion-base: 1ms linear;
+    --nn-motion-emphasized: 1ms linear;
+    --nn-motion-emphasized-in: 1ms linear;
+    --nn-motion-long: 1ms linear;
+  }
+}
+
+:where(button, input, textarea, select, optgroup, option, dialog) {
+  font: inherit;
+  font-optical-sizing: inherit;
+  font-size-adjust: inherit;
+}
+
+/* Shared product primitives. Feature CSS may position them, but must not redefine their states. */
+.product-button {
+  display: inline-flex;
+  min-width: 0;
+  min-height: var(--nn-control-height);
+  align-items: center;
+  justify-content: center;
+  gap: var(--nn-space-control-gap);
+  border: 1px solid transparent;
+  border-radius: var(--nn-radius-control);
+  padding: 0 14px;
+  background: var(--nn-action-fill);
+  color: var(--nn-action-foreground);
+  cursor: pointer;
+  font: var(--nn-font-label);
+  font-weight: var(--nn-weight-semibold);
+  transition: background-color var(--nn-motion-fast), border-color var(--nn-motion-fast), color var(--nn-motion-fast), box-shadow var(--nn-motion-fast), scale var(--nn-motion-fast);
+}
+/* Слой состояния Material 3: одна полупрозрачная плёнка цвета текста поверх любой
+   заливки, вместо отдельного цвета наведения под каждый акцент. Раньше на это
+   уходило шестнадцать парных hover-токенов. */
+.product-button { position: relative; isolation: isolate; }
+.product-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--nn-motion-fast);
+}
+.product-button:hover:not(:disabled)::after { opacity: var(--nn-alpha-hover); }
+.product-button:active:not(:disabled)::after { opacity: var(--nn-alpha-selected); }
+.product-button:active:not(:disabled) { scale: .97; }
+.product-button:focus-visible { outline: 2px solid var(--nn-focus-ring); outline-offset: 2px; }
+.product-button:disabled { cursor: not-allowed; opacity: var(--nn-disabled-opacity); }
+.product-button[data-variant="secondary"],
+.product-button[data-variant="outline"] { border-color: var(--nn-border); background: var(--nn-surface); color: var(--nn-text-strong); }
+.product-button[data-variant="secondary"] { background: var(--nn-surface-high); }
+.product-button[data-variant="ghost"] { background: transparent; color: var(--nn-text-strong); }
+/* Вторичным вариантам отдельный цвет наведения тоже не нужен — работает та же плёнка. */
+.product-button[data-variant="destructive"] { background: var(--nn-danger); color: var(--nn-danger-foreground); }
+.product-button[data-variant="link"] { min-height: auto; padding: 0; background: transparent; color: var(--nn-action); text-decoration: underline; text-underline-offset: 3px; }
+.product-button[data-size="sm"] { min-height: 32px; padding-inline: 11px; font: var(--nn-font-caption); font-weight: var(--nn-weight-semibold); }
+.product-button[data-size="lg"] { min-height: 44px; padding-inline: 18px; }
+.product-button[data-size="icon"] { width: var(--nn-control-height); padding: 0; }
+
+.product-badge {
+  display: inline-flex;
+  min-width: 0;
+  min-height: 24px;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--nn-border-soft);
+  border-radius: var(--nn-radius-pill);
+  padding: 2px 8px;
+  background: var(--nn-surface-high);
+  color: var(--nn-text-muted);
+  font: var(--nn-font-caption);
+  font-weight: var(--nn-weight-semibold);
+}
+.product-badge[data-tone="success"] { border-color: color-mix(in oklab, var(--nn-success) 30%, transparent); background: var(--nn-success-bg); color: var(--nn-success-text); }
+.product-badge[data-tone="warning"] { border-color: color-mix(in oklab, var(--nn-warning) 30%, transparent); background: var(--nn-warning-bg); color: var(--nn-warning-text); }
+.product-badge[data-tone="danger"] { border-color: color-mix(in oklab, var(--nn-danger) 30%, transparent); background: var(--nn-danger-bg); color: var(--nn-danger-text); }
+.product-badge[data-tone="info"] { border-color: color-mix(in oklab, var(--nn-runtime-active) 30%, transparent); background: var(--nn-runtime-active-bg); color: var(--nn-runtime-active); }
+
+.product-switch {
+  appearance: none;
+  position: relative;
+  width: 42px;
+  height: 24px;
+  flex: 0 0 auto;
+  border: 1px solid var(--nn-border-hover);
+  border-radius: var(--nn-radius-pill);
+  background: var(--nn-surface-highest);
+  cursor: pointer;
+  transition: background-color var(--nn-motion-fast), border-color var(--nn-motion-fast);
+}
+.product-switch::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--nn-text-faint);
+  content: "";
+  transition: translate var(--nn-motion-fast), background-color var(--nn-motion-fast);
+}
+.product-switch:checked { border-color: var(--nn-action-fill); background: var(--nn-action-fill); }
+.product-switch:checked::after { background: var(--nn-action-foreground); translate: 18px 0; }
+.product-switch:focus-visible { outline: 2px solid var(--nn-focus-ring); outline-offset: 3px; }
+.product-switch:disabled { cursor: not-allowed; opacity: var(--nn-disabled-opacity); }
+.product-switch[data-size="sm"] { width: 36px; height: 20px; }
+.product-switch[data-size="sm"]::after { width: 14px; height: 14px; top: 2px; left: 2px; }
+.product-switch[data-size="sm"]:checked::after { translate: 16px 0; }
+.product-switch[data-size="lg"] { width: 48px; height: 28px; }
+.product-switch[data-size="lg"]::after { width: 20px; height: 20px; }
+.product-switch[data-size="lg"]:checked::after { translate: 20px 0; }

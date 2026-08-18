@@ -1,0 +1,3 @@
+COVER_LETTER_START
+Здравствуйте. Могу помочь с Chrome MV3 automation.
+COVER_LETTER_FINISH

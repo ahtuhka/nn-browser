@@ -1,0 +1,36 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "allowJs": false,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "ignoreDeprecations": "6.0",
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitReturns": true,
+    "paths": {
+      "@settings-dialog/model": ["../interface/external-surfaces/settings-dialog/settingsDialogModel.ts"],
+      "@settings-dialog": ["../interface/external-surfaces/settings-dialog/SettingsDialog.tsx"],
+      "@journal-surface-v2/model": ["../interface/external-surfaces/journal-surface-v2/journal-model.ts"],
+      "@journal-surface-v2": ["../interface/external-surfaces/journal-surface-v2/journal-surface-v2.main.tsx"],
+      "@global-blocker/model": ["../interface/external-surfaces/global-blocker-modal/GlobalBlockerDialogModel.ts"],
+      "@global-blocker": ["../interface/external-surfaces/global-blocker-modal/GlobalBlockerDialog.tsx"],
+      "@start-modal/collect-plus-process-plus-respond": ["../interface/external-surfaces/start-modal-for-collect-plus-process-plus-respond/StartModalForCollectPlusProcessPlusRespond.tsx"],
+      "@start-modal/collect-plus-process": ["../interface/external-surfaces/start-modal-for-collect-plus-process/StartModalForCollectPlusProcess.tsx"],
+      "@start-modal/collect": ["../interface/external-surfaces/start-modal-for-collect/StartModalForCollect.tsx"],
+      "@cockpit-ui/*": ["../interface/src/shared-ui/*"],
+      "@/*": ["../interface/src/shared-ui/*"]
+    }
+  },
+  "include": ["src", "scripts", "vitest.config.ts"]
+}

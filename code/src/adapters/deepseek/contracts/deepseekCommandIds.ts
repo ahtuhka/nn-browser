@@ -1,0 +1,25 @@
+export const DEEPSEEK_COMMAND_IDS = {
+  ensureContext: "deepseek.ensure_context",
+  createFreshChat: "deepseek.create_fresh_chat",
+  configureChatSettings: "deepseek.configure_chat_settings",
+  verifyChatSettings: "deepseek.verify_chat_settings",
+  inspectComposer: "deepseek.inspect_composer",
+  insertPrompt: "deepseek.insert_prompt",
+  verifyPromptInserted: "deepseek.verify_prompt_inserted",
+  inspectSendReadiness: "deepseek.inspect_send_readiness",
+  submitPrompt: "deepseek.submit_prompt",
+  waitForGenerationStart: "deepseek.wait_for_generation_start",
+  waitForStableAnswer: "deepseek.wait_for_stable_answer",
+  extractLatestAnswer: "deepseek.extract_latest_answer",
+  probeCurrentChatBinding: "deepseek.probe_current_chat_binding",
+  probeRecoverableAnswerAfterReload: "deepseek.probe_recoverable_answer_after_reload",
+  probeNetworkConnectivity: "deepseek.probe_network_connectivity",
+  detectVisibleGate: "deepseek.detect_visible_gate",
+  classifyProviderState: "deepseek.classify_provider_state",
+  probeProviderHealth: "deepseek.probe_provider_health",
+  retrySameChat: "deepseek.retry_same_chat",
+  resetWithFreshChat: "deepseek.reset_with_fresh_chat",
+  reportProviderHealthObservation: "deepseek.report_provider_health_observation",
+} as const;
+
+export type DeepSeekCommandId = (typeof DEEPSEEK_COMMAND_IDS)[keyof typeof DEEPSEEK_COMMAND_IDS];

@@ -1,0 +1,4 @@
+@import "../product-design-system.css";
+@import "../start-modal-shared/start-modal-base.css";
+
+/* Режим «Только сбор» не добавляет ничего сверх общей базы. */

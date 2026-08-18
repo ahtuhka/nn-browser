@@ -1,0 +1,8 @@
+ROUTE_GOOD
+FIT_CAPSULE_START
+ROLE: Build and maintain Chrome MV3 automation for a durable workflow.
+MATCH: Candidate offers TypeScript browser automation and reliability work.
+MISMATCH: No serious mismatch is visible in this fixture.
+SALARY: не указана
+CONTACTS: нет
+FIT_CAPSULE_END

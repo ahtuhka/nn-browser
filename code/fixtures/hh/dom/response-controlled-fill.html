@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<body>
+  <form id="header-search"><input name="task_fake" value="ignore"></form>
+  <form id="RESPONSE_MODAL_FORM_ID" name="vacancy_response" method="post">
+    <input type="hidden" name="_xsrf" value="fixture">
+    <input type="hidden" name="testRequired" value="true">
+    <label role="option" data-magritte-select-option="resume-a" aria-selected="true">
+      <input type="radio" name="resume" value="resume-a" checked>
+      <span data-qa="resume-title">Resume A</span>
+    </label>
+    <label role="option" data-magritte-select-option="resume-b" aria-selected="false">
+      <input type="radio" name="resume" value="resume-b">
+      <span data-qa="resume-title">Resume B</span>
+    </label>
+    <textarea data-qa="vacancy-response-popup-form-letter-input" required></textarea>
+    <section data-qa="employer-asking-for-test">
+      <div data-qa="task-body">
+        <p data-qa="task-question">Choose level</p>
+        <label data-qa="cell"><input type="radio" name="task_level" value="junior"><span data-qa="cell-text-content">Junior</span></label>
+        <label data-qa="cell"><input type="radio" name="task_level" value="senior"><span data-qa="cell-text-content">Senior</span></label>
+      </div>
+      <div data-qa="task-body">
+        <p data-qa="task-question">Choose tools</p>
+        <label data-qa="cell"><input type="checkbox" name="task_tools" value="typescript" checked><span data-qa="cell-text-content">TypeScript</span></label>
+        <label data-qa="cell"><input type="checkbox" name="task_tools" value="open"><span data-qa="cell-text-content">Other</span></label>
+        <textarea name="task_tools_text"></textarea>
+      </div>
+      <div data-qa="task-body">
+        <p data-qa="task-question">Short note</p>
+        <textarea name="task_note"></textarea>
+      </div>
+      <div data-qa="task-body">
+        <p data-qa="task-question">Years</p>
+        <input type="text" name="task_years">
+      </div>
+      <div data-qa="task-body">
+        <p data-qa="task-question">Work format</p>
+        <select name="task_format"><option value="">Choose</option><option value="remote">Remote</option><option value="office">Office</option></select>
+      </div>
+    </section>
+    <div data-qa="vacancy-response-question-extra"><input name="task_employer_question" value="ignore"></div>
+    <button type="submit" data-qa="vacancy-response-submit-popup">Respond</button>
+  </form>
+</body>
+</html>

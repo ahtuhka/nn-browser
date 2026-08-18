@@ -1,0 +1,44 @@
+diff --git a/index.js b/index.js
+index 4b6ae1ff0d9c82cfea7d135b5276f16609cbe8b0..fb3cfb8e3c420fba585ca4e577c156834e7db56c 100644
+--- a/index.js
++++ b/index.js	
+@@ -8,6 +8,26 @@ var escOpen = '\0OPEN'+Math.random()+'\0';
+ var escClose = '\0CLOSE'+Math.random()+'\0';
+ var escComma = '\0COMMA'+Math.random()+'\0';
+ var escPeriod = '\0PERIOD'+Math.random()+'\0';
++var EXPANSION_MAX = 100000;
++var EXPANSION_MAX_GROUPS = 16;
++
++function hasTooManyBraceGroups(str) {
++  var groups = 0;
++  var escaped = false;
++  for (var i = 0; i < str.length; i++) {
++    if (escaped) {
++      escaped = false;
++      continue;
++    }
++    if (str.charAt(i) === '\\') {
++      escaped = true;
++      continue;
++    }
++    if (str.charAt(i) === '{' && ++groups > EXPANSION_MAX_GROUPS)
++      return true;
++  }
++  return false;
++}
+ 
+ function numeric(str) {
+   return parseInt(str, 10) == str
+@@ -65,9 +85,11 @@ function parseCommaParts(str) {
+ function expandTop(str, options) {
+   if (!str)
+     return [];
++  if (hasTooManyBraceGroups(str))
++    return [str];
+ 
+   options = options || {};
+-  var max = options.max == null ? Infinity : options.max;
++  var max = Math.min(options.max == null ? EXPANSION_MAX : options.max, EXPANSION_MAX);
+ 
+   // I don't know why Bash 4.3 does this, but it does.
+   // Anything starting with {} will have the first two bytes preserved

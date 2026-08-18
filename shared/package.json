@@ -1,0 +1,9 @@
+{
+  "name": "@nn/shared-contracts",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    "./results-export": "./resultsExportContract.ts"
+  }
+}

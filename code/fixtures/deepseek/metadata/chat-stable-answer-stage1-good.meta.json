@@ -1,0 +1,5 @@
+{
+  "fixtureFreshness": "placeholder",
+  "productStateCovered": "deepseek.stage1.route_fit_capsule",
+  "limitations": ["synthetic fixture for parser contract only"]
+}

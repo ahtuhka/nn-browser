@@ -1,0 +1,769 @@
+@import "../product-design-system.css";
+@import "../start-modal-shared/start-modal-base.css";
+
+/* Дельта режимов с ИИ поверх общей базы. */
+.smp-close:hover:not(:disabled) {
+  background: var(--smp-panel);
+  color: var(--smp-strong);
+}
+
+.smp-close:disabled {
+  cursor: wait;
+  opacity: 0.45;
+}
+
+.smp-nav-primary {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--nn-space-4);
+}
+
+.smp-turbo-control {
+  display: flex;
+  min-width: 0;
+  max-width: 430px;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.smp-turbo-control > span {
+  display: grid;
+  min-width: 0;
+  gap: 1px;
+}
+
+.smp-turbo-control strong {
+  color: var(--smp-strong);
+  font: var(--nn-font-label);
+}
+
+.smp-turbo-control small {
+  overflow: hidden;
+  color: var(--smp-muted);
+  font-size: var(--nn-type-micro-size);
+  line-height: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.smp-turbo-control[data-disabled="true"] {
+  cursor: not-allowed;
+  opacity: var(--nn-disabled-opacity);
+}
+
+.smp-input,
+.smp-select,
+.smp-query,
+.smp-profile-field textarea {
+  width: 100%;
+  border: 1px solid var(--smp-border);
+  border-radius: var(--nn-radius-control);
+  background: var(--nn-surface);
+  color: var(--smp-strong);
+  font-size: var(--nn-type-label-size);
+  line-height: 18px;
+}
+
+.smp-query,
+.smp-profile-field textarea {
+  min-height: 94px;
+  resize: vertical;
+  padding: 12px 14px;
+}
+
+.smp-input:focus-visible,
+.smp-select:focus-visible,
+.smp-query:focus-visible,
+.smp-profile-field textarea:focus-visible {
+  outline: 2px solid var(--nn-focus-ring);
+  outline-offset: 2px;
+  border-color: var(--smp-accent);
+}
+
+.smp-input::placeholder,
+.smp-query::placeholder,
+.smp-profile-field textarea::placeholder {
+  color: var(--smp-faint);
+  font-style: italic;
+}
+/* END: shared atoms */
+
+/* START STEP 01 */
+.smp-service-table {
+  display: grid;
+  overflow: hidden;
+  margin-top: 32px;
+  border: 1px solid var(--smp-border);
+  border-radius: var(--smp-radius);
+  background: var(--smp-panel);
+}
+
+.smp-service-table > div {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 24px;
+  padding: 16px 20px;
+}
+
+.smp-service-table > div + div {
+  border-top: 1px solid var(--smp-border);
+}
+
+.smp-service-table strong {
+  color: var(--smp-strong);
+}
+
+.smp-service-table p {
+  color: var(--smp-muted);
+  font-size: var(--nn-type-label-size);
+  line-height: 20px;
+}
+
+.smp-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 28px;
+  border: 1px solid var(--smp-border);
+  border-radius: var(--smp-radius);
+  cursor: pointer;
+  padding: 18px 22px;
+}
+
+.smp-consent[data-selected="true"] {
+  border-color: var(--smp-accent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--smp-accent) 13%, transparent);
+}
+
+.smp-consent input {
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  accent-color: var(--smp-accent);
+}
+
+.smp-consent span {
+  display: grid;
+  gap: 4px;
+}
+
+.smp-consent strong {
+  color: var(--smp-strong);
+  font-size: var(--nn-type-body-size);
+  line-height: 22px;
+}
+
+.smp-consent small {
+  color: var(--smp-muted);
+  font-size: var(--nn-type-label-size);
+  line-height: 18px;
+}
+/* END STEP 02 */
+
+/* START STEP 03 */
+.smp-profile-layout {
+  display: grid;
+  max-width: 1180px;
+  margin: 0 auto;
+  gap: 32px;
+  grid-template-columns: 208px minmax(0, 1fr);
+}
+
+.smp-profile-nav {
+  position: sticky;
+  top: 0;
+  display: grid;
+  align-self: start;
+  gap: 14px;
+  border: 1px solid var(--smp-border);
+  border-radius: var(--smp-radius);
+  background: var(--smp-panel);
+  box-shadow: var(--nn-shadow-hairline);
+  padding: 16px;
+}
+
+.smp-profile-nav > strong {
+  color: var(--smp-strong);
+  font-size: var(--nn-type-body-size);
+}
+
+.smp-progress {
+  height: 5px;
+  overflow: hidden;
+  border-radius: var(--nn-radius-pill);
+  background: var(--smp-border-soft);
+}
+
+.smp-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--smp-accent-fill);
+  transition: width 160ms ease;
+}
+
+.smp-progress-mobile {
+  display: none;
+}
+
+.smp-profile-nav nav {
+  display: grid;
+  gap: 4px;
+}
+
+.smp-profile-nav button {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: var(--nn-radius-control);
+  background: transparent;
+  color: var(--smp-muted);
+  cursor: pointer;
+  padding: 7px 8px;
+  text-align: left;
+}
+
+.smp-profile-nav button[data-active="true"] {
+  color: var(--smp-strong);
+  font-weight: 700;
+}
+
+.smp-profile-nav button:hover,
+.smp-profile-nav button:focus-visible {
+  background: var(--nn-surface);
+}
+
+.smp-profile-nav button span {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--smp-border-soft);
+  color: var(--smp-muted);
+  font-size: var(--nn-type-caption-size);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--nn-weight-bold);
+}
+
+.smp-profile-nav button span[data-filled="true"] {
+  background: var(--smp-accent-fill);
+  color: var(--nn-accent-foreground);
+}
+
+.smp-profile-body {
+  display: grid;
+  min-width: 0;
+  gap: 36px;
+}
+
+.smp-profile-note {
+  max-width: 74ch;
+  font-size: var(--nn-type-body-size);
+  line-height: var(--nn-type-body-line);
+}
+
+.smp-profile-field {
+  display: grid;
+  gap: 16px;
+  border-top: 1px solid var(--smp-border);
+  padding-top: 28px;
+}
+
+.smp-profile-field label {
+  display: grid;
+  gap: 14px;
+}
+
+.smp-profile-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.smp-profile-heading > span {
+  color: var(--smp-accent);
+  font-family: var(--smp-font);
+  font-size: var(--nn-type-label-size);
+  font-weight: 700;
+}
+
+.smp-profile-heading strong {
+  color: var(--smp-accent);
+  font-size: var(--nn-type-section-title-size);
+  line-height: var(--nn-type-section-title-line);
+}
+
+.smp-profile-heading em {
+  border: 1px solid color-mix(in oklab, var(--smp-accent) 28%, transparent);
+  border-radius: var(--nn-radius-pill);
+  color: var(--smp-accent);
+  font-size: var(--nn-type-caption-size);
+  font-style: normal;
+  line-height: 1;
+  padding: 5px 9px;
+}
+
+.smp-profile-description {
+  max-width: 74ch;
+  white-space: pre-line;
+  color: var(--smp-muted);
+  font-size: var(--nn-type-body-size);
+  line-height: var(--nn-type-body-line);
+}
+
+.smp-profile-contract {
+  align-items: center;
+  display: grid;
+  gap: 14px 20px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  border-top: 1px solid var(--smp-border);
+  padding-top: 28px;
+}
+
+.smp-profile-contract p {
+  color: var(--smp-muted);
+  margin: 6px 0 0;
+}
+
+.smp-profile-contract > button {
+  border: 0;
+  border-radius: var(--nn-radius-pill);
+  background: var(--smp-accent);
+  color: var(--nn-accent-foreground);
+  cursor: pointer;
+  font: inherit;
+  font-weight: var(--nn-weight-bold);
+  padding: 11px 18px;
+}
+
+.smp-profile-contract > button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.smp-profile-contract .fit-contract-error {
+  grid-column: 1 / -1;
+}
+
+/* Ожидание сборки настроек подбора: этапы вместо одного слова, чтобы пауза
+   читалась как работа, а не как зависание. */
+.smp-profile-contract-progress {
+  grid-column: 1 / -1;
+  border-radius: var(--nn-radius-card, 12px);
+  background: var(--smp-surface-muted, transparent);
+  padding: 14px 16px;
+}
+
+.smp-profile-contract-progress ol {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.smp-profile-contract-progress li {
+  color: var(--smp-muted);
+}
+
+.smp-profile-contract-progress p {
+  margin-top: 10px;
+}
+/* END STEP 04 */
+
+/* START STEP 05 */
+/* INTEGRATION CUTLINE:
+   Native select/range/time-picker styling is portable-only. Replace select/range
+   controls with shared Select/Slider/TimePicker primitives if the host provides them. */
+.smp-boundary-grid {
+  display: grid;
+  gap: 30px;
+  max-width: 780px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.smp-boundary-cell {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  min-height: 0;
+  padding: 0;
+}
+
+.smp-boundary-cell + .smp-boundary-cell {
+  border-top: 1px solid var(--smp-border);
+  padding-top: 30px;
+}
+
+.smp-boundary-cell p,
+.smp-boundary-cell li {
+  max-width: 68ch;
+  color: var(--smp-muted);
+  font-size: var(--nn-type-label-size);
+  line-height: 20px;
+}
+
+.smp-boundary-cell ul {
+  display: grid;
+  gap: 7px;
+  padding-left: 18px;
+}
+
+.smp-boundary-cell strong {
+  color: var(--smp-strong);
+}
+
+.smp-time-range {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  max-width: 620px;
+  gap: 10px;
+}
+
+.smp-time-range > span {
+  color: var(--smp-muted);
+  font-size: var(--nn-type-caption-size);
+  font-weight: var(--nn-weight-bold);
+}
+
+.smp-time-picker {
+  position: relative;
+  display: grid;
+  min-height: 76px;
+  overflow: hidden;
+  align-items: center;
+  border: 1px solid var(--smp-border);
+  border-radius: var(--smp-radius);
+  background: var(--smp-surface);
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+
+.smp-time-picker::before {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  left: 6px;
+  height: 32px;
+  border-radius: var(--nn-radius-tag);
+  background: var(--nn-accent-subtle, color-mix(in oklab, var(--smp-accent) 6%, var(--smp-surface)));
+  content: "";
+  transform: translateY(-50%);
+}
+
+.smp-time-picker > span {
+  position: relative;
+  z-index: 1;
+  color: var(--smp-strong);
+  font-size: var(--nn-type-body-size);
+  font-weight: 700;
+}
+
+.smp-time-wheel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: repeat(3, 24px);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.smp-time-wheel:focus-visible {
+  outline: 2px solid var(--nn-focus-ring);
+  outline-offset: 2px;
+}
+
+.smp-time-wheel[data-dragging="true"] {
+  cursor: grabbing;
+}
+
+.smp-time-option {
+  border: 0;
+  background: transparent;
+  color: var(--smp-muted);
+  cursor: pointer;
+  font-size: var(--nn-type-label-size);
+  font-weight: var(--nn-weight-semibold);
+}
+
+.smp-time-option[data-distance="1"] {
+  opacity: 0.62;
+  transform: scale(0.94);
+}
+
+.smp-time-option[data-selected="true"] {
+  color: var(--smp-strong);
+  font-size: var(--nn-type-section-title-size);
+  opacity: 1;
+  transform: scale(1);
+}
+
+.fit-contract-step {
+  display: grid;
+  gap: 18px;
+}
+
+.fit-contract-status,
+.fit-contract-actions,
+.fit-contract-add,
+.fit-contract-param {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.fit-contract-status p,
+.fit-contract-hint {
+  color: var(--smp-muted);
+  margin: 6px 0 0;
+}
+
+.fit-contract-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.fit-contract-actions button,
+.fit-contract-editor button,
+.fit-contract-warning button {
+  border: 1px solid var(--smp-border);
+  border-radius: 999px;
+  background: var(--smp-surface);
+  color: var(--smp-strong);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  padding: 9px 14px;
+}
+
+.fit-contract-actions button:disabled,
+.fit-contract-editor button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.fit-contract-warning,
+.fit-contract-error {
+  border-radius: 12px;
+  margin: 0;
+  padding: 12px 14px;
+}
+
+.fit-contract-warning {
+  background: color-mix(in srgb, var(--nn-color-warning, #d99b2b) 14%, transparent);
+  color: var(--smp-strong);
+}
+
+.fit-contract-error {
+  background: color-mix(in srgb, var(--nn-color-danger, #c94c4c) 14%, transparent);
+  color: var(--nn-color-danger, #a52b2b);
+}
+
+.fit-contract-editor,
+.fit-contract-checks {
+  display: grid;
+  gap: 14px;
+}
+
+.fit-contract-check,
+.fit-contract-params,
+.fit-contract-notes {
+  border: 1px solid var(--smp-border);
+  border-radius: 14px;
+  margin: 0;
+  padding: 14px;
+}
+
+.fit-contract-check {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(180px, 1fr) minmax(140px, 0.45fr);
+}
+
+.fit-contract-check legend,
+.fit-contract-params legend {
+  color: var(--smp-muted);
+  font-size: 12px;
+  padding: 0 6px;
+}
+
+.fit-contract-check label,
+.fit-contract-add label,
+.fit-contract-param label {
+  display: grid;
+  flex: 1;
+  gap: 5px;
+}
+
+.fit-contract-check label:last-of-type,
+.fit-contract-check .fit-contract-wide {
+  grid-column: 1 / -1;
+}
+
+.fit-contract-check label small {
+  color: var(--smp-muted);
+  font-size: 12px;
+}
+
+.fit-contract-bands {
+  display: grid;
+  gap: 8px;
+  border: 1px solid var(--smp-border);
+  border-radius: 12px;
+  margin: 0;
+  padding: 10px 12px 12px;
+}
+
+.fit-contract-bands > div {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+}
+
+.fit-contract-bands label {
+  flex: 1;
+}
+
+.fit-contract-check input,
+.fit-contract-check select,
+.fit-contract-check textarea,
+.fit-contract-add select,
+.fit-contract-param input {
+  border: 1px solid var(--smp-border);
+  border-radius: 10px;
+  background: var(--smp-surface);
+  color: var(--smp-strong);
+  font: inherit;
+  padding: 10px 12px;
+}
+
+.fit-contract-check textarea {
+  min-height: 74px;
+  resize: vertical;
+}
+
+.fit-contract-params {
+  display: grid;
+  gap: 10px;
+}
+
+.fit-contract-notes h3 {
+  margin-top: 0;
+}
+
+.fit-contract-editor .smp-primary-action {
+  background: var(--nn-color-accent, #f7c843);
+  border-color: transparent;
+  color: #161616;
+  justify-self: end;
+}
+
+.fit-contract-manager-trigger {
+  border: 1px solid var(--smp-border, currentColor);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  padding: 9px 14px;
+}
+
+.fit-contract-manager-dialog {
+  width: min(920px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+}
+
+.fit-contract-manager-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 12px 0 4px;
+}
+
+@media (max-width: 720px) {
+  .fit-contract-status,
+  .fit-contract-add,
+  .fit-contract-check {
+    align-items: stretch;
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .fit-contract-actions {
+    justify-content: flex-start;
+  }
+}
+/* END STEP 05 */
+
+/* START STEP 06 */
+/* HH resume assets are reusable user inventory, not external-page fixture data. */
+.smp-resume-empty {
+  display: grid;
+  height: 100%;
+  min-height: 360px;
+  place-items: center;
+  align-content: center;
+  gap: 14px;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .smp-profile-layout,
+  .smp-source-upload {
+    grid-template-columns: 1fr;
+  }
+
+  .smp-profile-nav {
+    display: none;
+  }
+
+  .smp-progress-mobile {
+    display: block;
+  }
+
+  .smp-profile-contract {
+    align-items: stretch;
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .smp-stage {
+    --smp-stage-inset: clamp(12px, 4vw, var(--nn-space-16));
+  }
+
+  .smp-content {
+    padding: var(--nn-space-6);
+  }
+
+  .smp-chrome { padding-inline: var(--nn-space-6); }
+  .smp-nav { padding-inline: var(--nn-space-6); }
+  .smp-nav-primary { align-items: flex-end; flex-direction: column; }
+  .smp-turbo-control small { max-width: 46vw; }
+
+  .smp-service-table > div,
+  .smp-boundary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .smp-boundary-cell {
+    border-left: 0 !important;
+    border-top: 1px solid var(--smp-border);
+    padding: 22px 0 !important;
+  }
+
+  .smp-boundary-cell:first-child {
+    border-top: 0;
+    padding-top: 0 !important;
+  }
+}

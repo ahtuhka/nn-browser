@@ -1,0 +1,561 @@
+@import "../../external-surfaces/product-design-system.css";
+/*
+ * Portable standalone shell styles. Production should map these CSS variables
+ * to the shared project tokens and use the common shadcn/Radix Dialog chrome.
+ */
+.hello-root {
+  --hello-bg: var(--hello-panel);
+  --hello-line: var(--hello-border);
+  --hello-soft: var(--hello-faint);
+  --hello-red: var(--hello-danger);
+  --hello-violet: var(--hello-accent);
+  --hello-blue: var(--hello-primary);
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-width: 320px;
+  min-height: 0;
+  padding: clamp(20px, 4svh, 38px) 22px;
+  overflow: auto;
+  background: var(--hello-bg);
+  color: var(--hello-text);
+  font: var(--nn-weight-regular) var(--nn-type-body-size)/var(--nn-type-body-line) var(--hello-font);
+  letter-spacing: 0;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hello-root *,
+.hello-root *::before,
+.hello-root *::after {
+  box-sizing: border-box;
+}
+
+.hello-root :where(h1, p) {
+  margin: 0;
+}
+
+.hello-dialog {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: auto auto auto auto;
+  align-content: start;
+  gap: clamp(24px, 3.2svh, 34px);
+  width: min(820px, 100%);
+  height: min(720px, calc(100svh - 40px));
+  max-height: min(720px, calc(100svh - 40px));
+  padding: clamp(24px, 3.6svh, 32px) clamp(26px, 4svh, 34px);
+  overflow: auto;
+  border: 1px solid color-mix(in oklab, var(--hello-border) 72%, var(--hello-surface));
+  border-radius: var(--nn-radius-dialog);
+  background: var(--hello-surface);
+  box-shadow: var(--nn-shadow-dialog);
+  opacity: 0;
+  transform: translateY(10px) scale(0.985);
+  transition:
+    opacity 420ms ease,
+    transform 420ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.hello-dialog[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+.hello-hero {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.85fr) minmax(260px, 1.15fr);
+  gap: var(--nn-space-8);
+  align-items: end;
+}
+
+.hello-kicker {
+  color: var(--hello-violet);
+  font: var(--nn-font-caption);
+  font-weight: var(--nn-weight-semibold);
+  text-transform: uppercase;
+}
+
+.hello-hero h1 {
+  margin-top: 7px;
+  color: var(--hello-strong);
+  font: var(--nn-font-title);
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.hello-hero p {
+  color: var(--hello-muted);
+  font-size: var(--nn-type-body-size);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.hello-media-panel {
+  display: grid;
+  grid-template-columns: minmax(250px, 1.05fr) minmax(220px, 0.95fr);
+  gap: var(--nn-space-5);
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid var(--hello-border);
+  border-radius: var(--nn-radius-dialog);
+  padding: var(--nn-space-4);
+  background: var(--nn-surface-contrast);
+}
+
+.hello-guide-card {
+  display: grid;
+  gap: var(--nn-space-3);
+  align-content: center;
+  min-height: 260px;
+  border: 1px solid var(--hello-border);
+  border-radius: calc(var(--hello-radius) - 2px);
+  padding: var(--nn-space-5);
+  background: var(--hello-surface);
+}
+
+.hello-guide-kicker {
+  color: var(--hello-accent);
+  font: var(--nn-font-caption);
+  font-weight: var(--nn-weight-semibold);
+  text-transform: uppercase;
+}
+
+.hello-guide-card strong {
+  color: var(--hello-strong);
+  font: var(--nn-font-heading);
+}
+
+.hello-guide-card p {
+  margin: 0;
+  color: var(--hello-muted);
+  font: var(--nn-font-body);
+  text-wrap: pretty;
+}
+
+.hello-guide-button {
+  justify-self: start;
+  height: var(--hello-control-height);
+  border: 0;
+  border-radius: var(--nn-radius-control);
+  padding: 0 16px;
+  background: var(--nn-action-fill);
+  color: var(--nn-action-foreground);
+  cursor: pointer;
+  font: var(--nn-font-label);
+  font-weight: var(--nn-weight-semibold);
+  transition:
+    background-color var(--nn-motion-base),
+    box-shadow var(--nn-motion-base),
+    transform var(--nn-motion-base);
+}
+
+.hello-guide-button:hover:not(:disabled) {
+  background: var(--nn-action-fill-hover);
+  box-shadow: var(--nn-shadow-button);
+}
+
+.hello-guide-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.hello-guide-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.hello-briefing {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  padding: 4px 6px 4px 2px;
+  color: var(--nn-on-dark-text);
+  font-size: var(--nn-type-body-size);
+  line-height: 1.5;
+}
+
+.hello-briefing p:first-child {
+  color: var(--nn-on-dark-text);
+  font-weight: var(--nn-weight-semibold);
+}
+
+.hello-workspace-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  min-height: 88px;
+  padding: 16px 16px;
+  border: 1px solid var(--hello-border);
+  border-radius: var(--nn-radius-dialog);
+  background: var(--hello-panel);
+}
+
+.hello-workspace-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.hello-workspace-copy strong {
+  color: var(--hello-text);
+  font: var(--nn-font-body);
+  font-weight: var(--nn-weight-semibold);
+}
+
+.hello-workspace-copy span {
+  color: var(--hello-muted);
+  font-size: var(--nn-type-label-size);
+}
+
+.hello-workspace-copy b {
+  color: var(--hello-success);
+  font-weight: var(--nn-weight-semibold);
+}
+
+.hello-folder-button,
+.hello-start-button {
+  height: var(--hello-control-height);
+  border: 0;
+  border-radius: var(--nn-radius-control);
+  padding: 0 16px;
+  cursor: pointer;
+  font: var(--nn-font-label);
+  font-weight: var(--nn-weight-semibold);
+  letter-spacing: 0;
+  transition:
+    background-color var(--nn-motion-base),
+    border-color var(--nn-motion-base),
+    color var(--nn-motion-base),
+    box-shadow var(--nn-motion-base),
+    transform var(--nn-motion-base);
+}
+
+.hello-folder-button {
+  max-width: 218px;
+  overflow: hidden;
+  border: 1px solid var(--hello-border);
+  background: var(--hello-surface);
+  color: var(--hello-strong);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hello-folder-button:hover:not(:disabled) {
+  border-color: color-mix(in oklab, var(--hello-accent) 45%, var(--hello-border));
+  background: color-mix(in oklab, var(--hello-accent) 6%, var(--hello-surface));
+  color: var(--hello-accent);
+}
+
+.hello-folder-button[data-chosen="true"] {
+  border-color: var(--hello-success);
+  color: var(--hello-success);
+}
+
+.hello-folder-button[data-chosen="true"]:hover:not(:disabled) {
+  border-color: color-mix(in oklab, var(--hello-success) 72%, var(--hello-border));
+  background: color-mix(in oklab, var(--hello-success) 7%, var(--hello-surface));
+  color: color-mix(in oklab, var(--hello-success) 86%, var(--hello-strong));
+}
+
+.hello-hidden-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hello-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--nn-space-5);
+  align-items: center;
+  min-height: var(--hello-control-height);
+}
+
+.hello-footer p {
+  color: var(--hello-soft);
+  font-size: var(--nn-type-label-size);
+  text-wrap: pretty;
+}
+
+.hello-footer-spacer {
+  min-width: 0;
+  min-height: 1px;
+}
+
+.hello-footer .hello-start-warning {
+  color: var(--hello-red);
+  font-size: var(--nn-type-label-size);
+  font-weight: var(--nn-weight-semibold);
+  /* Было пять жёстких миганий steps(2) — примерно 1.7 Гц, то есть строб. Резкое
+     мерцание читается как тревога и подсвечивает предупреждение драматичнее,
+     чем того требует его содержание. Одно спокойное появление сообщает ровно
+     то же самое: «это здесь и это важно». */
+  animation: hello-warning-appear var(--nn-motion-emphasized) both;
+}
+
+.hello-start-button {
+  min-width: 210px;
+  background: var(--nn-action-fill);
+  color: var(--nn-action-foreground);
+  box-shadow: none;
+}
+
+.hello-start-button:hover:not(:disabled) {
+  background: var(--nn-action-fill-hover);
+}
+
+.hello-folder-button:active,
+.hello-start-button:active:not(:disabled) {
+  transform: translateY(1px) scale(.96);
+}
+
+.hello-start-button:disabled {
+  cursor: default;
+  opacity: 0.48;
+  box-shadow: none;
+}
+
+.hello-folder-button:focus-visible,
+.hello-start-button:focus-visible {
+  outline: 2px solid var(--nn-focus-ring);
+  outline-offset: 2px;
+}
+
+.hello-boot-skip {
+  position: fixed;
+  z-index: calc(var(--nn-z-sonner) + 1);
+  top: 16px;
+  right: 16px;
+  min-height: 40px;
+  border: 1px solid var(--nn-border);
+  border-radius: var(--nn-radius-pill);
+  padding: 0 15px;
+  background: var(--nn-surface);
+  color: var(--nn-text-strong);
+  font: var(--nn-font-label);
+  font-weight: var(--nn-weight-semibold);
+}
+.hello-boot-skip:hover { background: var(--nn-surface-muted); }
+.hello-boot-skip:focus-visible { outline: 2px solid var(--nn-focus-ring); outline-offset: 2px; }
+
+.privet-boot {
+  position: fixed;
+  inset: 0;
+  z-index: var(--nn-z-sonner);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--nn-surface);
+}
+
+.privet-boot::before,
+.privet-boot::after {
+  content: "";
+  position: absolute;
+  inset: -16%;
+  background: transparent;
+  opacity: 0;
+}
+
+.privet-boot::after {
+  transform: rotate(18deg) scale(1.08);
+  opacity: 0.5;
+}
+
+.privet-boot[data-state="mist"] {
+  animation: privet-boot-fade 920ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.privet-boot[data-state="mist"]::before {
+  animation: privet-fog-left 920ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.privet-boot[data-state="mist"]::after {
+  animation: privet-fog-right 920ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.privet-boot-word {
+  position: relative;
+  z-index: 1;
+  width: min(68vw, 520px);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 12px 24px color-mix(in oklab, var(--nn-arc-ink) 10%, transparent));
+}
+
+.privet-boot-word path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  animation:
+    privet-write var(--privet-duration) cubic-bezier(0.62, 0, 0.22, 1) var(--privet-delay) forwards,
+    privet-appear 0.25s ease var(--privet-delay) forwards,
+    privet-word-fade 0.48s ease var(--privet-fade-delay) forwards;
+}
+
+@keyframes privet-write {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes privet-appear {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes privet-word-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes privet-boot-fade {
+  to {
+    opacity: 0;
+    transform: scale(1.04);
+    filter: blur(12px);
+  }
+}
+
+@keyframes privet-fog-left {
+  to {
+    opacity: 0;
+    transform: translateX(-9%) scale(1.2);
+  }
+}
+
+@keyframes privet-fog-right {
+  to {
+    opacity: 0;
+    transform: translateX(9%) scale(1.18);
+  }
+}
+
+@keyframes hello-warning-appear {
+  from {
+    opacity: 0;
+    translate: 0 3px;
+  }
+}
+
+@media (max-width: 620px) {
+  .hello-dialog {
+    width: min(430px, calc(100vw - 16px));
+    height: auto;
+    max-height: calc(100svh - 24px);
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .hello-hero,
+  .hello-workspace-row,
+  .hello-footer {
+    grid-template-columns: 1fr;
+  }
+
+  .hello-media-panel {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 8px;
+  }
+
+  .hello-hero {
+    gap: 12px;
+  }
+
+  .hello-hero h1 {
+    font-size: var(--nn-type-page-title-size);
+  }
+
+  .hello-hero p,
+  .hello-briefing {
+    font-size: var(--nn-type-label-size);
+    line-height: 1.38;
+  }
+
+  .hello-briefing {
+    gap: 8px;
+    padding: 2px 3px 4px;
+  }
+
+  .hello-workspace-row {
+    min-height: 0;
+    gap: 10px;
+  }
+
+  .hello-folder-button,
+  .hello-start-button {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+@media (max-height: 650px) {
+  .hello-root {
+    font-size: var(--nn-type-label-size);
+    padding: 12px;
+  }
+
+  .hello-dialog {
+    height: auto;
+    max-height: calc(100svh - 24px);
+    padding: var(--nn-space-4);
+    gap: 11px;
+  }
+
+  .hello-hero h1 {
+    font-size: var(--nn-type-page-title-size);
+  }
+
+  .hello-hero p,
+  .hello-briefing,
+  .hello-workspace-copy span,
+  .hello-footer p {
+    font-size: var(--nn-type-caption-size);
+  }
+
+  .hello-media-panel {
+    grid-template-columns: minmax(132px, 0.8fr) minmax(160px, 1.2fr);
+    gap: 9px;
+    padding: 8px;
+  }
+
+  .hello-workspace-row {
+    min-height: 58px;
+    padding: 10px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hello-dialog,
+  .privet-boot,
+  .privet-boot::before,
+  .privet-boot::after,
+  .privet-boot-word path {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .privet-boot-word path {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+
+  .hello-footer .hello-start-warning {
+    animation: none !important;
+  }
+
+  .privet-boot[data-state="mist"] {
+    opacity: 0;
+  }
+}

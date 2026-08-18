@@ -1,0 +1,56 @@
+/*
+  Local shadcn/daisyUI bridge for the standalone start modals.
+  shadcn components are normally copied into the app; this file keeps that
+  copied-primitive shape without requiring the host project to provide UI code.
+*/
+.smp-root {
+  accent-color: var(--smp-accent);
+}
+
+.smp-select-field {
+  display: block;
+  width: 100%;
+}
+
+.smp-ui-textarea {
+  width: 100%;
+}
+
+.smp-progress[role="progressbar"] {
+  display: block;
+}
+
+.smp-account-step { display: grid; gap: 16px; }
+.smp-account-step-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.smp-account-step-heading h3, .smp-account-step-heading p, .smp-account-summary { margin: 0; }
+.smp-account-step-heading p { max-inline-size: 62ch; margin-block-start: 6px; color: var(--smp-muted); line-height: 1.45; }
+.smp-account-refresh, .smp-account-login, .smp-account-actions button { min-inline-size: 44px; min-block-size: 44px; border: 1px solid var(--smp-border-soft); border-radius: 12px; background: var(--smp-surface); color: var(--smp-text); }
+.smp-account-refresh, .smp-account-login { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding-inline: 12px; white-space: nowrap; }
+.smp-account-roster { display: grid; gap: 8px; min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.smp-account-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-inline-size: 0; padding: 12px; border: 1px solid var(--smp-border-soft); border-radius: 16px; background: var(--smp-surface); }
+.smp-account-row:has(input:checked) { border-color: var(--smp-accent); background: color-mix(in oklab, var(--smp-accent) 9%, var(--smp-surface)); }
+.smp-account-choice { display: flex; align-items: center; flex: 1 1 auto; gap: 11px; min-inline-size: 0; min-block-size: 48px; cursor: pointer; }
+.smp-account-row:not(.status-ready) .smp-account-choice { cursor: default; }
+.smp-account-choice input { inline-size: 18px; block-size: 18px; margin: 0; accent-color: var(--smp-accent); }
+.smp-account-order { display: grid; place-items: center; inline-size: 29px; block-size: 29px; flex: 0 0 auto; border-radius: 50%; background: var(--smp-panel); font-variant-numeric: tabular-nums; }
+.smp-account-copy { display: grid; min-inline-size: 0; }
+.smp-account-copy strong, .smp-account-copy small { overflow-wrap: anywhere; }
+.smp-account-copy small, .smp-account-summary { color: var(--smp-muted); }
+.smp-account-actions { display: flex; align-items: center; gap: 6px; }
+.smp-account-actions button { display: inline-grid; place-items: center; }
+.smp-account-login { display: inline-flex !important; }
+.smp-account-summary { font-variant-numeric: tabular-nums; }
+.smp-account-empty { display: grid; gap: 4px; padding: 16px; border: 1px dashed var(--smp-border-soft); border-radius: 16px; color: var(--smp-muted); }
+.smp-account-empty strong { color: var(--smp-text); }
+.smp-account-refresh:focus-visible, .smp-account-login:focus-visible, .smp-account-actions button:focus-visible, .smp-account-choice input:focus-visible { outline: 2px solid var(--nn-focus-ring); outline-offset: 2px; }
+.smp-account-row:has(.smp-account-choice input:focus-visible) { outline: 2px solid var(--nn-focus-ring); outline-offset: 2px; }
+
+@media (max-width: 42rem) {
+  .smp-account-step-heading, .smp-account-row { align-items: stretch; flex-direction: column; }
+  .smp-account-actions { justify-content: flex-end; }
+}
+
+@container nn-native-panel (max-width: 42rem) {
+  .smp-account-step-heading, .smp-account-row { align-items: stretch; flex-direction: column; }
+  .smp-account-actions { justify-content: flex-end; }
+}

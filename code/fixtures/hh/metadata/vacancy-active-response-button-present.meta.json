@@ -1,0 +1,5 @@
+{
+  "fixtureFreshness": "placeholder",
+  "productStateCovered": "ordinary_response_path_present",
+  "limitations": ["synthetic fixture for parser contract only"]
+}

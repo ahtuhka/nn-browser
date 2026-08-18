@@ -1,0 +1,2 @@
+/* Refactor journal product UI shell imports @/index.css for standalone previews.
+   Cockpit owns global tokens already, so production embedding keeps this intentionally empty. */

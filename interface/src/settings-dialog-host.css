@@ -1,0 +1,11 @@
+.settings-dialog-shell {
+  --font-family-base: var(--nn-font-sans);
+  --font-family-mono: var(--nn-font-mono);
+  --results-font-family: var(--nn-font-sans);
+  --start-chrome-font: var(--nn-font-sans);
+}
+
+.settings-dialog-shell,
+.settings-dialog-shell * {
+  font-family: var(--nn-font-sans) !important;
+}

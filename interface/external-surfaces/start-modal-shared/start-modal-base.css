@@ -1,0 +1,833 @@
+@import "../product-design-system.css";
+
+/* Общая база трёх стартовых модалов.
+   Раньше эти правила лежали в двух файлах режимов одновременно: 141 селектор
+   дублировался, оба листа всегда были в документе, и победитель определялся
+   порядком склейки. Правило про цвет заголовка в файле режима «Только сбор»
+   из-за этого было мёртвым. Теперь общее живёт здесь, а файлы режимов держат
+   только свою дельту. */
+/* START: portable design tokens */
+/* INTEGRATION CUTLINE:
+   These tokens make the component visually complete when copied alone.
+   In the main project, replace them with project design tokens/theme variables and
+   delete duplicated color/font/radius values that already exist globally. */
+.smp-root {
+  --smp-accent: var(--nn-accent);
+  --smp-accent-hover: var(--nn-accent-hover);
+  --smp-accent-fill: var(--nn-action-fill);
+  --smp-accent-fill-hover: var(--nn-action-fill-hover);
+  --smp-chrome-step: var(--nn-text-strong);
+  --smp-chrome-title: var(--nn-text-muted);
+  --smp-text: var(--nn-text);
+  --smp-strong: var(--nn-text-strong);
+  --smp-muted: var(--nn-text-muted);
+  --smp-faint: var(--nn-text-faint);
+  --smp-border: var(--nn-border);
+  --smp-border-soft: var(--nn-border-soft);
+  --smp-surface: var(--nn-surface);
+  --smp-panel: var(--nn-surface-muted);
+  --smp-danger: var(--nn-danger);
+  --smp-success: var(--nn-success);
+  --smp-radius: var(--nn-radius-dialog, 8px);
+  --smp-control-height: var(--nn-control-height, 38px);
+  --smp-space-2: var(--nn-space-2);
+  --smp-space-3: var(--nn-space-3);
+  --smp-space-4: var(--nn-space-4);
+  --smp-space-6: var(--nn-space-6);
+  --smp-space-7: var(--nn-space-7);
+  --smp-font: var(--nn-font-sans);
+  --smp-mono: var(--nn-font-mono);
+  position: fixed;
+  inset: 0;
+  z-index: var(--nn-z-dialog);
+  color: var(--smp-text);
+  font: var(--nn-font-body);
+  letter-spacing: 0;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.smp-root *,
+.smp-root *::before,
+.smp-root *::after {
+  box-sizing: border-box;
+}
+
+.smp-root :where(h1, h2, h3, p, ul, ol) {
+  margin: 0;
+}
+
+.smp-root :where(button, input, textarea, select) {
+  font: inherit;
+}
+
+.smp-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--nn-modal-overlay, var(--nn-overlay));
+  -webkit-backdrop-filter: var(--nn-modal-backdrop-filter);
+  backdrop-filter: var(--nn-modal-backdrop-filter);
+}
+
+.smp-stage {
+  --smp-stage-inset: var(--nn-space-16);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  padding: var(--smp-stage-inset);
+  place-items: center;
+}
+
+.smp-dialog {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 2 * var(--smp-stage-inset));
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--smp-border) 72%, var(--smp-surface));
+  border-radius: var(--smp-radius);
+  background-color: var(--smp-surface);
+  background-image: var(--nn-grain-image);
+  background-size: var(--nn-grain-tile) var(--nn-grain-tile);
+  box-shadow: var(--nn-shadow-dialog);
+}
+
+.smp-content {
+  grid-column: 1;
+  grid-row: 2;
+  width: 100%;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--nn-space-7);
+  scrollbar-gutter: stable;
+}
+
+.smp-close {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  z-index: 2;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 0;
+  border-radius: var(--nn-radius-pill);
+  background: transparent;
+  color: var(--smp-muted);
+  cursor: pointer;
+  font-size: var(--nn-type-page-title-size);
+  line-height: 1;
+}
+
+.smp-close:hover {
+  background: var(--smp-panel);
+  color: var(--smp-strong);
+}
+
+.smp-close:focus-visible {
+  color: var(--smp-strong);
+}
+
+.smp-chrome {
+  display: flex;
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nn-space-4);
+  padding: var(--nn-space-5) var(--nn-space-7) 0;
+  font-family: var(--smp-font);
+  font-size: var(--nn-type-section-title-size);
+  font-weight: var(--nn-weight-bold);
+  line-height: var(--nn-type-section-title-line);
+}
+
+.smp-chrome-step {
+  flex: 0 0 auto;
+  color: var(--smp-chrome-step);
+}
+
+.smp-chrome-title {
+  min-width: 0;
+  max-width: 70%;
+  overflow: hidden;
+  padding-right: 40px;
+  color: var(--smp-chrome-title);
+  font-family: var(--nn-font-serif-subhead);
+  font-weight: var(--nn-weight-semibold);
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.smp-nav {
+  display: flex;
+  grid-column: 1;
+  grid-row: 3;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--nn-border-soft);
+  padding: var(--nn-space-4) var(--nn-space-7) var(--nn-space-5);
+  font-family: var(--smp-font);
+}
+
+.smp-nav-button {
+  display: inline-flex;
+  min-height: var(--nn-control-height);
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--nn-border);
+  border-radius: var(--nn-radius-control);
+  padding: 0 14px;
+  background: var(--nn-surface);
+  color: var(--nn-text-strong);
+  cursor: pointer;
+  font: var(--nn-font-label);
+  font-weight: var(--nn-weight-semibold);
+  transition: background-color var(--nn-motion-fast), border-color var(--nn-motion-fast), color var(--nn-motion-fast), scale var(--nn-motion-fast);
+}
+
+.smp-nav-button:active:not(:disabled) {
+  scale: .96;
+}
+
+.smp-nav-button:disabled {
+  cursor: not-allowed;
+  opacity: .46;
+}
+
+.smp-nav-back {
+  background: transparent;
+}
+
+.smp-nav-next {
+  border-color: transparent;
+  background: var(--nn-action-fill);
+  color: var(--nn-action-foreground);
+}
+
+.smp-nav-back:not(:disabled):hover { background: var(--nn-surface-muted); }
+.smp-nav-next:not(:disabled):hover { background: var(--nn-action-fill-hover); }
+/* END: portable design tokens */
+
+/* START: shared atoms */
+/* INTEGRATION CUTLINE:
+   Shared atom styles below exist only because this folder is dependency-free.
+   When embedding, remove the matching TSX atoms and this CSS block, then use the
+   project's shared Button/Input/Select/Badge/Field/Dialog/Slider primitives. */
+.smp-step {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.smp-step-narrow {
+  max-width: 896px;
+}
+
+.smp-step-wide {
+  max-width: 1030px;
+}
+
+.smp-lead {
+  display: grid;
+  max-width: 76ch;
+  gap: 12px;
+  color: var(--smp-muted);
+  font-size: var(--nn-type-body-size);
+  line-height: var(--nn-type-body-line);
+  text-wrap: pretty;
+}
+
+.smp-accent-title,
+.smp-step h3,
+.smp-boundary-cell > h3,
+.smp-source-card h3,
+.smp-source-upload h3 {
+  color: var(--smp-strong);
+  font-family: var(--nn-font-serif-subhead);
+  font-size: var(--nn-type-section-title-size);
+  font-weight: var(--nn-weight-semibold);
+  line-height: var(--nn-type-section-title-line);
+  letter-spacing: -.005em;
+  text-wrap: balance;
+}
+
+.smp-muted {
+  color: var(--smp-muted);
+}
+
+.smp-success {
+  color: var(--smp-success);
+  font-size: var(--nn-type-label-size);
+  font-weight: 600;
+}
+
+.smp-error {
+  color: var(--smp-danger);
+  font-size: var(--nn-type-label-size);
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.smp-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.smp-primary-button,
+.smp-icon-button,
+.smp-text-button {
+  border: 0;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, filter 120ms ease, scale 120ms ease;
+}
+
+.smp-primary-button:active:not(:disabled),
+.smp-icon-button:active:not(:disabled),
+.smp-text-button:active:not(:disabled) {
+  scale: .96;
+}
+
+.smp-primary-button {
+  min-height: var(--smp-control-height);
+  width: fit-content;
+  border-radius: var(--nn-radius-control);
+  background: var(--smp-accent-fill);
+  color: var(--nn-accent-foreground, white);
+  padding: 8px 16px;
+}
+
+.smp-primary-button:disabled,
+.smp-icon-button:disabled {
+  cursor: default;
+  opacity: 0.48;
+}
+
+.smp-text-button {
+  width: fit-content;
+  background: transparent;
+  color: var(--smp-accent);
+  padding: 0;
+}
+
+.smp-icon-button {
+  display: grid;
+  width: var(--smp-control-height);
+  height: var(--smp-control-height);
+  flex: 0 0 var(--smp-control-height);
+  place-items: center;
+  border: 1px solid var(--smp-border);
+  border-radius: var(--nn-radius-control);
+  background: var(--nn-surface);
+  color: var(--smp-strong);
+  font-size: var(--nn-type-section-title-size);
+  line-height: 1;
+}
+
+.smp-primary-button:hover,
+.smp-icon-button:hover,
+.smp-text-button:hover {
+  filter: brightness(0.98);
+}
+
+.smp-input,
+.smp-select,
+.smp-query {
+  width: 100%;
+  border: 1px solid var(--smp-border);
+  border-radius: var(--nn-radius-control);
+  background: var(--nn-surface);
+  color: var(--smp-strong);
+  font-size: var(--nn-type-label-size);
+  line-height: 18px;
+}
+
+.smp-input,
+.smp-select {
+  min-height: var(--smp-control-height);
+  padding: 9px 12px;
+}
+
+.smp-query {
+  min-height: 94px;
+  resize: vertical;
+  padding: 12px 14px;
+}
+
+.smp-input:focus-visible,
+.smp-select:focus-visible,
+.smp-query:focus-visible {
+  outline: 2px solid var(--nn-focus-ring);
+  outline-offset: 2px;
+  border-color: var(--smp-accent);
+}
+
+.smp-input::placeholder,
+.smp-query::placeholder {
+  color: var(--smp-faint);
+  font-style: italic;
+}
+
+.smp-field-label {
+  display: block;
+  color: var(--smp-strong);
+  font-size: var(--nn-type-label-size);
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.smp-addable {
+  display: grid;
+  gap: var(--smp-space-2);
+}
+
+.smp-addable-row {
+  display: flex;
+  gap: var(--smp-space-2);
+}
+
+.smp-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 8px;
+}
+
+.smp-badge {
+  display: inline-flex;
+  min-height: 24px;
+  max-width: 100%;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--smp-accent);
+  border-radius: var(--nn-radius-tag);
+  color: var(--smp-accent);
+  font-size: var(--nn-type-caption-size);
+  line-height: 1;
+  padding: 3px 5px 3px 8px;
+}
+
+.smp-badge-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.smp-badge-remove {
+  display: grid;
+  width: 16px;
+  height: 16px;
+  place-items: center;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.smp-badge-remove:hover {
+  background: color-mix(in oklab, var(--smp-accent) 8%, transparent);
+}
+/* END: shared atoms */
+
+
+/* START STEP 02 */
+/* INTEGRATION CUTLINE:
+   The upload status and file-picker visuals can be replaced by the project's
+   Empty/FileUpload components. Keep source parser output and mapping contract. */
+.smp-source-card {
+  display: grid;
+  width: 100%;
+  gap: 14px;
+  margin-top: 30px;
+  border: 1px solid var(--smp-border);
+  border-radius: var(--smp-radius);
+  background: var(--nn-surface);
+  box-shadow: var(--nn-shadow-hairline);
+  cursor: pointer;
+  padding: 24px;
+  text-align: left;
+  transition: border-color var(--nn-motion-fast), box-shadow var(--nn-motion-fast), background-color var(--nn-motion-fast), scale var(--nn-motion-fast);
+}
+
+.smp-source-card[data-selected="true"],
+.smp-source-card:hover,
+.smp-source-card:focus-visible {
+  border-color: var(--smp-accent);
+  box-shadow: var(--nn-shadow-hairline-hover);
+}
+
+.smp-source-card p,
+.smp-source-upload p {
+  max-width: 70ch;
+  color: var(--smp-muted);
+}
+
+.smp-source-card strong {
+  color: var(--smp-accent);
+}
+
+.smp-source-upload {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.95fr);
+  gap: 28px;
+  margin-top: 32px;
+  border-top: 1px solid var(--smp-border);
+  padding-top: 28px;
+}
+
+.smp-source-upload[data-selected="true"] {
+  border-color: var(--smp-accent);
+}
+
+.smp-source-upload:hover {
+  border-color: color-mix(in oklab, var(--smp-accent) 55%, var(--smp-border));
+}
+
+.smp-source-upload-copy {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+
+.smp-source-drop-hint {
+  color: var(--smp-faint) !important;
+  font-size: var(--nn-type-caption-size);
+  line-height: 16px;
+}
+
+.smp-source-status {
+  display: grid;
+  min-height: 224px;
+  align-content: start;
+  gap: 10px;
+  overflow: auto;
+  border-radius: var(--smp-radius);
+  background: var(--smp-panel);
+  box-shadow: var(--nn-shadow-hairline);
+  color: var(--smp-muted);
+  font-variant-numeric: tabular-nums;
+  padding: 16px;
+}
+
+.smp-source-status-ready {
+  color: var(--smp-strong);
+}
+
+.smp-source-file-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.smp-source-file-row span {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--smp-accent);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.smp-source-file-row button {
+  border: 0;
+  background: transparent;
+  color: var(--smp-muted);
+  cursor: pointer;
+  font-size: var(--nn-type-section-title-size);
+}
+
+.smp-mapping {
+  display: grid;
+  gap: 6px;
+}
+
+.smp-mapping span {
+  font-weight: 700;
+}
+
+.smp-mapping select {
+  min-height: 36px;
+  border: 1px solid var(--smp-border);
+  border-radius: var(--nn-radius-control);
+  background: var(--nn-surface);
+  padding: 7px 10px;
+}
+
+.smp-source-issues {
+  display: grid;
+  gap: 6px;
+  color: var(--smp-muted);
+  font-size: var(--nn-type-caption-size);
+  line-height: 16px;
+}
+/* END STEP 02 */
+
+
+/* START STEP 04 */
+/* INTEGRATION CUTLINE:
+   The employer filter accordion and badges are local copies. Replace with shared
+   Accordion/Badge/Input/Textarea styling during production integration. */
+.smp-filters {
+  display: grid;
+  gap: 22px;
+}
+
+.smp-filter-policy-list {
+  display: grid;
+}
+
+.smp-filter-policy-section {
+  display: grid;
+  align-items: start;
+  gap: 32px;
+  grid-template-columns: minmax(285px, 0.42fr) minmax(0, 1fr);
+  padding: 24px 0;
+}
+
+.smp-filter-policy-section:first-child {
+  padding-top: 0;
+}
+
+.smp-filter-policy-section + .smp-filter-policy-section {
+  border-top: 1px solid var(--smp-border);
+}
+
+.smp-filter-policy-copy,
+.smp-filter-policy-control {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+}
+
+.smp-filter-policy-copy {
+  gap: 10px;
+}
+
+.smp-filter-policy-control {
+  gap: 10px;
+}
+
+.smp-filter-policy-copy p {
+  color: var(--smp-muted);
+  font-size: var(--nn-type-label-size);
+  line-height: 21px;
+}
+
+.smp-filter-policy-copy code {
+  border-radius: 5px;
+  background: var(--smp-panel);
+  color: var(--smp-strong);
+  padding: 1px 5px;
+}
+
+.smp-duplicate-policy {
+  display: grid;
+  gap: 10px;
+}
+
+.smp-duplicate-policy p {
+  color: var(--smp-muted);
+  font-size: var(--nn-type-label-size);
+  line-height: 20px;
+}
+
+.smp-employer-filter {
+  overflow: hidden;
+  border: 1px solid var(--smp-border);
+  border-radius: var(--smp-radius);
+  background: var(--nn-surface);
+}
+
+.smp-mode-panel + .smp-mode-panel {
+  border-top: 1px solid var(--smp-border);
+}
+
+.smp-mode-panel > button {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--smp-muted);
+  cursor: pointer;
+  font-weight: 700;
+  padding: 14px 18px;
+  text-align: left;
+}
+
+.smp-mode-panel[data-active="true"] > button {
+  color: var(--smp-strong);
+  font-size: var(--nn-type-body-size);
+}
+
+.smp-mode-content {
+  display: grid;
+  gap: 14px;
+  padding: 0 18px 18px;
+}
+
+.smp-two-col {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.smp-rule-box {
+  display: grid;
+  gap: 8px;
+  border: 1px solid var(--smp-border);
+  border-radius: var(--smp-radius);
+  background: var(--nn-surface);
+  padding: 14px;
+}
+
+.smp-rule-hint {
+  margin: -2px 0 2px;
+  color: var(--smp-muted);
+  font-size: var(--nn-type-caption-size);
+  line-height: 18px;
+}
+
+.smp-boolean-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.smp-boolean-preview span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  font-size: var(--nn-type-caption-size);
+  font-weight: 700;
+}
+
+.smp-boolean-preview span[data-kind="payload"] {
+  border: 1px solid var(--smp-accent);
+  border-radius: var(--nn-radius-tag);
+  color: var(--smp-accent);
+  padding: 2px 7px;
+}
+
+.smp-boolean-preview span[data-kind="operator"],
+.smp-boolean-preview span[data-kind="paren"] {
+  color: var(--smp-strong);
+  padding: 0 2px;
+}
+/* END STEP 04 */
+
+
+
+/* START STEP 07 */
+.smp-final {
+  width: 100%;
+  max-width: 64ch;
+  margin: 0 auto;
+  padding-top: clamp(28px, 7vh, 70px);
+}
+
+.smp-final-prose {
+  display: grid;
+  gap: 13px;
+}
+
+.smp-final-prose p {
+  color: var(--smp-strong);
+  font-size: var(--nn-type-body-size);
+  line-height: var(--nn-type-body-line);
+}
+
+.smp-final-prose strong {
+  color: var(--smp-text);
+  font-weight: var(--nn-weight-bold);
+}
+
+.smp-final-prose p[data-final="true"] {
+  margin-top: 6px;
+  border-top: 1px solid var(--smp-border);
+  color: var(--smp-accent);
+  font-weight: var(--nn-weight-bold);
+  padding-top: 18px;
+}
+
+.smp-final-confirm {
+  margin-top: 16px;
+  color: var(--smp-strong);
+  font-size: var(--nn-type-label-size);
+  font-weight: 700;
+}
+/* END STEP 07 */
+
+/* START: responsive */
+@media (max-width: 980px) {
+  .smp-stage {
+    --smp-stage-inset: var(--nn-space-16);
+  }
+
+  .smp-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .smp-filter-policy-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .smp-source-upload {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .smp-stage {
+    --smp-stage-inset: clamp(12px, 4vw, var(--nn-space-16));
+  }
+
+  .smp-content {
+    padding: var(--nn-space-6);
+  }
+
+  .smp-chrome { padding-inline: var(--nn-space-6); }
+  .smp-nav { padding-inline: var(--nn-space-6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smp-root *,
+  .smp-root *::before,
+  .smp-root *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+/* END: responsive */
+
+:root[data-theme="dark"] .smp-icon-button,
+:root[data-theme="dark"] .smp-input,
+:root[data-theme="dark"] .smp-select,
+:root[data-theme="dark"] .smp-query,
+:root[data-theme="dark"] .smp-source-card,
+:root[data-theme="dark"] .smp-mapping select,
+:root[data-theme="dark"] .smp-employer-filter,
+:root[data-theme="dark"] .smp-rule-box {
+  background: var(--smp-surface);
+  color: var(--smp-strong);
+}
+
+:root[data-theme="dark"] .smp-dialog {
+  border-color: var(--smp-border);
+}

@@ -1,0 +1,33 @@
+# Generated evidence and private browser state never belong in a source archive.
+/artifacts/
+/outputs/
+/fixtures/
+# Внутренние рабочие документы не входят в публичный исходный выпуск.
+/Specifications/
+/docs/
+/.tmp*/
+# Только каталоги вывода: src/runtime/artifacts — это исходники, а не улики.
+/code/artifacts/
+/interface/artifacts/
+**/node_modules/
+**/dist/
+**/dist-*/
+**/release-desktop*/
+**/release-staging/
+**/vite.stdout.log
+**/vite.stderr.log
+code/electron-dist-clean/
+code/debug.log
+code/release-desktop-promotion.json
+coverage/
+*.tsbuildinfo
+**/NN_*diagnostic*/
+**/NN_*diagnostic*.json*
+**/NN_*diagnostic*.gz
+**/Cookies
+**/Local Storage/
+**/Session Storage/
+**/*user-data*/
+
+# Сторонние библиотеки, скачанные для изучения: лежат на диске, но не в истории.
+/.vendor/

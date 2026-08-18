@@ -1,0 +1,6 @@
+Plan
+RESUME_CHOICE_START
+KEY: R2
+TITLE: Backend Automation
+RESUME_CHOICE_END
+Use R2 because the vacancy emphasizes browser automation and TypeScript workflow evidence.

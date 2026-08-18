@@ -1,0 +1,812 @@
+@import "../product-design-system.css";
+
+.settings-ui-dialog-content,
+.settings-dialog-root {
+  --settings-accent: var(--nn-results-action-accent);
+  --settings-accent-hover: var(--nn-results-action-accent-hover);
+  --settings-accent-fill: var(--nn-action-fill);
+  --settings-accent-fill-hover: var(--nn-action-fill-hover);
+  --settings-accent-foreground: var(--nn-accent-foreground);
+  --settings-chrome-save: color-mix(in oklab, var(--settings-accent) 28%, var(--nn-text-strong));
+  --settings-chrome-close: color-mix(in oklab, var(--nn-warning) 38%, var(--nn-text-strong));
+  --settings-focus-ring: var(--nn-focus-ring);
+  --settings-surface: var(--nn-surface);
+  --settings-surface-light: var(--nn-surface-light);
+  --settings-muted: var(--nn-surface-muted);
+  --settings-foreground: var(--nn-text);
+  --settings-strong: var(--nn-text-strong);
+  --settings-muted-foreground: var(--nn-text-muted);
+  --settings-border: var(--nn-border);
+  --settings-danger: var(--nn-danger-text);
+  --settings-success: var(--nn-success-text);
+  --settings-warning: var(--nn-warning);
+  --font-family-base: var(--nn-font-sans);
+  --font-family-mono: var(--nn-font-mono);
+  color: var(--settings-foreground);
+  color-scheme: light;
+}
+
+.settings-ui-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--nn-z-backdrop);
+  background: var(--nn-modal-overlay);
+  -webkit-backdrop-filter: var(--nn-modal-backdrop-filter);
+  backdrop-filter: var(--nn-modal-backdrop-filter);
+}
+
+.settings-ui-dialog-content {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: var(--nn-z-dialog);
+  font: var(--nn-font-body);
+  transform: translate(-50%, -50%);
+}
+
+.settings-dialog-shell {
+  border: 1px solid var(--settings-border);
+  background-color: var(--settings-surface);
+  background-image: var(--nn-grain-image);
+  background-size: var(--nn-grain-tile) var(--nn-grain-tile);
+  box-shadow: var(--nn-shadow-dialog);
+}
+
+.settings-ui-button {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: var(--nn-radius-control);
+  cursor: pointer;
+  gap: var(--nn-space-control-gap);
+  font: inherit;
+  font-weight: var(--nn-weight-semibold);
+  letter-spacing: 0;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, box-shadow 120ms ease, scale 120ms ease;
+}
+
+.settings-ui-button:active:not(:disabled) {
+  scale: .96;
+}
+
+.settings-ui-button:disabled {
+  cursor: not-allowed;
+  opacity: .48;
+}
+
+.settings-ui-button-md {
+  min-height: var(--nn-control-height);
+  padding: 7px 12px;
+}
+
+.settings-ui-button-sm {
+  min-height: var(--nn-control-height-sm);
+  padding: 5px 10px;
+  font: var(--nn-font-caption);
+  font-weight: var(--nn-weight-semibold);
+}
+
+.settings-ui-button-icon {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+}
+
+.settings-ui-button-default {
+  border-color: var(--settings-accent-fill);
+  background: var(--settings-accent-fill);
+  color: var(--settings-accent-foreground);
+}
+
+.settings-ui-button-default:not(:disabled):hover {
+  background: var(--settings-accent-fill-hover);
+}
+
+.settings-ui-button-outline {
+  border-color: var(--settings-border);
+  background: var(--settings-surface);
+  color: var(--settings-foreground);
+}
+
+.settings-ui-button-outline:not(:disabled):hover,
+.settings-ui-button-ghost:not(:disabled):hover {
+  background: var(--settings-muted);
+}
+
+.settings-ui-button-ghost {
+  border-color: transparent;
+  background: transparent;
+  color: inherit;
+}
+
+.settings-ui-input,
+.settings-ui-textarea,
+.settings-ui-select-trigger {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--settings-border);
+  border-radius: var(--nn-radius-control);
+  background: var(--settings-surface);
+  color: var(--settings-foreground);
+  font: var(--nn-font-label);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.settings-ui-input,
+.settings-ui-select-trigger {
+  height: 38px;
+  padding: 0 11px;
+}
+
+.settings-ui-textarea {
+  min-height: 72px;
+  padding: 10px 12px;
+  resize: vertical;
+}
+
+.settings-report-tone-textarea::placeholder {
+  color: var(--settings-muted-foreground);
+  font-style: italic;
+  opacity: 0.72;
+}
+
+.settings-ui-input:focus,
+.settings-ui-textarea:focus,
+.settings-ui-select-trigger:focus {
+  border-color: var(--settings-accent);
+  outline: 0;
+  box-shadow: 0 0 0 3px var(--settings-focus-ring);
+}
+
+.settings-ui-input-group {
+  display: flex;
+  min-width: 0;
+  align-items: stretch;
+  gap: var(--nn-space-control-gap);
+}
+
+.settings-ui-input-group-input {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.settings-ui-input-group-addon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+.settings-ui-field-label {
+  color: var(--settings-foreground);
+  font: var(--nn-font-label);
+  font-weight: var(--nn-weight-semibold);
+}
+
+.settings-ui-field-description {
+  color: var(--settings-muted-foreground);
+  font: var(--nn-font-label);
+}
+
+.settings-ui-field-error {
+  margin: 0;
+  color: var(--settings-danger);
+  font: var(--nn-font-caption);
+  font-weight: var(--nn-weight-semibold);
+}
+
+.settings-ui-badge {
+  display: inline-flex;
+  min-width: 0;
+  min-height: 22px;
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--nn-radius-pill);
+  padding: 2px 8px;
+  font: var(--nn-font-caption);
+  font-weight: var(--nn-weight-semibold);
+}
+
+.settings-ui-select-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.settings-ui-select-icon,
+.settings-ui-select-check {
+  width: 16px;
+  height: 16px;
+}
+
+.settings-ui-select-content {
+  z-index: var(--nn-z-popover);
+  min-width: var(--radix-select-trigger-width);
+  overflow: hidden;
+  border: 1px solid var(--settings-border, var(--nn-border));
+  border-radius: var(--nn-radius-control);
+  background: var(--settings-surface, var(--nn-surface));
+  color: var(--settings-foreground, var(--nn-text));
+  box-shadow: var(--nn-shadow-medium);
+}
+
+.settings-ui-select-viewport {
+  background: var(--settings-surface, var(--nn-surface));
+  padding: 4px;
+}
+
+.settings-ui-select-item {
+  position: relative;
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  border-radius: var(--nn-radius-tag);
+  background: var(--settings-surface, var(--nn-surface));
+  color: var(--settings-foreground, var(--nn-text));
+  cursor: pointer;
+  font: var(--nn-font-label);
+  padding: 7px 9px 7px 30px;
+  outline: 0;
+}
+
+.settings-ui-select-item[data-highlighted] {
+  background: var(--settings-muted, var(--nn-surface-muted));
+}
+
+.settings-ui-select-item-indicator {
+  position: absolute;
+  left: 8px;
+  display: inline-flex;
+}
+
+.settings-ui-alert {
+  border: 1px solid color-mix(in oklab, var(--settings-warning) 35%, var(--settings-border));
+  border-radius: var(--nn-radius-control);
+  background: color-mix(in oklab, var(--settings-warning) 10%, var(--settings-surface));
+  color: var(--settings-foreground);
+  font: var(--nn-font-label);
+  padding: var(--nn-space-card-padding);
+}
+
+.settings-ui-empty {
+  display: grid;
+  place-items: center;
+  gap: var(--nn-space-control-gap);
+}
+
+.settings-ui-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: var(--nn-radius-pill);
+  animation: settings-spin 800ms linear infinite;
+}
+
+@keyframes settings-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.settings-ui-scroll-area {
+  min-width: 0;
+  overflow: auto;
+}
+
+.settings-ui-hover-card-content {
+  z-index: var(--nn-z-tooltip);
+  width: min(340px, calc(100dvw - 32px));
+  border: 1px solid var(--settings-border);
+  border-radius: var(--nn-radius-control);
+  background: var(--settings-surface);
+  box-shadow: var(--nn-shadow-medium);
+  padding: 12px;
+}
+
+.start-modal {
+  --start-accent: var(--nn-results-action-accent);
+  --start-accent-soft: color-mix(in oklab, var(--start-accent) var(--nn-alpha-hover), var(--nn-surface));
+  --start-accent-muted: color-mix(in oklab, var(--start-accent) var(--nn-alpha-selected), var(--nn-surface-muted));
+  --start-chrome-step: var(--nn-text-strong);
+  --start-chrome-title: var(--nn-text-muted);
+  --start-chrome-font: var(--font-family-mono);
+  --font-family-base: var(--nn-font-sans);
+  --font-size-body: var(--nn-type-body-size);
+  --line-height-body: var(--nn-type-body-line);
+  --font-size-section-title: var(--nn-type-section-title-size);
+  --line-height-section-title: var(--nn-type-section-title-line);
+  --font-size-meta: var(--nn-type-label-size);
+  --line-height-meta: var(--nn-type-label-line);
+  --font-size-caption: var(--nn-type-caption-size);
+  --line-height-caption: var(--nn-type-caption-line);
+  --font-weight-regular: var(--nn-weight-regular);
+  --font-weight-medium: var(--nn-weight-medium);
+  --font-weight-semibold: var(--nn-weight-semibold);
+  --color-special: var(--start-accent);
+  --color-special-bg: var(--start-accent-soft);
+  --color-text-primary: var(--nn-text);
+  --color-text-strong: var(--nn-text-strong);
+  --color-text-secondary: var(--nn-text-muted);
+  --color-text-tertiary: var(--nn-text-faint);
+  --color-border: var(--nn-border);
+  --color-border-hover: var(--nn-border-hover);
+  --color-surface: var(--nn-surface);
+  --color-surface-light: var(--nn-surface-light);
+  --color-focus-ring: var(--nn-focus-ring);
+  color: var(--nn-text);
+  font: var(--nn-weight-regular) var(--nn-type-body-size)/var(--nn-type-body-line) var(--font-family-base);
+  font-feature-settings: "kern" 1, "liga" 1;
+  letter-spacing: 0;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.start-modal :where(button, input, select, textarea, [role="button"]) {
+  font: inherit;
+}
+
+.start-modal :where(h1, h2, h3, p, ul, ol) {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.start-modal .text-xs {
+  font-size: var(--nn-type-caption-size) !important;
+  line-height: 16px !important;
+}
+
+.start-modal .text-sm,
+.start-modal .text-base {
+  font-size: var(--nn-type-body-size) !important;
+  line-height: 22px !important;
+}
+
+.start-modal h3,
+.start-modal .text-lg,
+.start-modal .text-xl,
+.start-modal .text-2xl,
+.start-modal .text-3xl {
+  font-size: var(--nn-type-section-title-size) !important;
+  line-height: 24px !important;
+  font-weight: 600 !important;
+}
+
+.start-modal .font-medium {
+  font-weight: 500 !important;
+}
+
+.start-modal .font-semibold {
+  font-weight: 600 !important;
+}
+
+.start-modal .font-bold {
+  font-weight: 700 !important;
+}
+
+.start-modal .gap-1 {
+  gap: var(--nn-space-1) !important;
+}
+
+.start-modal .gap-2 {
+  gap: var(--nn-space-control-gap) !important;
+}
+
+.start-modal .gap-3 {
+  gap: var(--nn-space-content-gap) !important;
+}
+
+.start-modal .gap-4 {
+  gap: var(--nn-space-group-gap) !important;
+}
+
+.start-modal .gap-5,
+.start-modal .gap-7 {
+  gap: var(--nn-space-surface-padding-y) !important;
+}
+
+.start-modal .gap-6,
+.start-modal .gap-8,
+.start-modal .gap-10 {
+  gap: var(--nn-space-section-gap) !important;
+}
+
+.start-modal .p-6,
+.start-modal .p-5 {
+  padding: var(--nn-space-modal-padding) !important;
+}
+
+.start-modal .p-4 {
+  padding: var(--nn-space-panel-padding) !important;
+}
+
+.start-modal .p-3 {
+  padding: var(--nn-space-card-padding) !important;
+}
+
+.start-modal .px-6,
+.start-modal .px-5 {
+  padding-right: var(--nn-space-modal-padding) !important;
+  padding-left: var(--nn-space-modal-padding) !important;
+}
+
+.start-modal .py-7,
+.start-modal .py-5 {
+  padding-top: var(--nn-space-modal-padding) !important;
+  padding-bottom: var(--nn-space-modal-padding) !important;
+}
+
+.start-modal .py-4 {
+  padding-top: var(--nn-space-panel-padding) !important;
+  padding-bottom: var(--nn-space-panel-padding) !important;
+}
+
+.start-modal .pt-7 {
+  padding-top: var(--nn-space-modal-padding) !important;
+}
+
+.start-modal .pb-7 {
+  padding-bottom: var(--nn-space-modal-padding) !important;
+}
+
+.start-modal .mt-4 {
+  margin-top: 16px !important;
+}
+
+.start-modal :where(input:not(.product-switch), textarea, [role="combobox"]) {
+  border-radius: var(--nn-radius-control);
+  font-size: var(--nn-type-label-size);
+  line-height: 18px;
+}
+
+.start-modal input:not(.product-switch),
+.start-modal [role="combobox"] {
+  min-height: 42px !important;
+  padding: 11px 14px !important;
+  font-size: var(--nn-type-label-size) !important;
+  line-height: 18px !important;
+}
+
+.start-modal textarea {
+  min-height: 96px !important;
+  padding: 12px 14px !important;
+  font-size: var(--nn-type-body-size) !important;
+  line-height: 22px !important;
+}
+
+.start-modal label.text-sm,
+.start-modal .text-sm.font-semibold {
+  font-size: var(--nn-type-label-size) !important;
+  line-height: 18px !important;
+}
+
+@media (min-width: 768px) {
+  .start-modal .md\:pr-7 {
+    padding-right: var(--nn-space-modal-padding) !important;
+  }
+
+  .start-modal .md\:pl-7 {
+    padding-left: var(--nn-space-modal-padding) !important;
+  }
+}
+
+.start-modal-section-title {
+  color: var(--nn-text-strong);
+  font: var(--nn-font-heading);
+}
+
+.start-modal-section-copy {
+  color: var(--nn-text-muted);
+  font: var(--nn-font-body);
+}
+
+.start-modal-apple-time-picker {
+  display: grid;
+  min-width: 0;
+}
+
+.start-modal-apple-time-shell {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  min-height: 86px;
+  overflow: hidden;
+  border-radius: var(--nn-radius-control);
+  background: var(--settings-muted);
+}
+
+.start-modal-apple-time-shell::before {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  left: 6px;
+  height: 32px;
+  border-radius: var(--nn-radius-control);
+  background: color-mix(in oklab, var(--start-accent) var(--nn-alpha-hover), var(--settings-surface));
+  content: "";
+  transform: translateY(-50%);
+}
+
+.start-modal-time-wheel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: repeat(3, 24px);
+  align-content: center;
+  min-width: 52px;
+  cursor: grab;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+}
+
+.start-modal-time-wheel[data-dragging="true"] {
+  cursor: grabbing;
+}
+
+.start-modal-time-wheel:focus-visible {
+  border-radius: var(--nn-radius-control);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
+}
+
+.start-modal-time-wheel-option {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--settings-muted-foreground);
+  font-variant-numeric: tabular-nums;
+  font: var(--nn-font-label);
+  font-weight: var(--nn-weight-semibold);
+  transition:
+    color 150ms ease,
+    opacity 150ms ease,
+    transform 150ms ease;
+}
+
+.start-modal-time-wheel-option[data-distance="1"] {
+  opacity: 0.62;
+  transform: scale(0.94);
+}
+
+.start-modal-time-wheel-option[data-selected="true"] {
+  color: var(--start-accent);
+  font: var(--nn-font-heading);
+  opacity: 1;
+  transform: scale(1);
+}
+
+.start-modal-time-wheel-option:hover,
+.start-modal-time-wheel-option:focus-visible {
+  color: var(--start-accent);
+}
+
+.start-modal-time-wheel-option:focus-visible {
+  outline: 2px solid var(--nn-focus-ring);
+  outline-offset: -2px;
+}
+
+.start-modal-apple-time-colon {
+  position: relative;
+  z-index: 1;
+  color: var(--settings-foreground);
+  font: var(--nn-font-heading);
+}
+
+.start-modal-schedule-range {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.start-modal-schedule-range-word {
+  color: var(--settings-muted-foreground);
+  font: var(--nn-font-caption);
+  font-weight: var(--nn-weight-semibold);
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.settings-results-host {
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+}
+
+.settings-dialog-root .bg-surface {
+  background: var(--settings-surface);
+}
+
+.settings-dialog-root .bg-muted {
+  background: var(--settings-muted);
+}
+
+.settings-dialog-root .border:not(.settings-dialog-tabs-trigger),
+.settings-dialog-root .border-border:not(.settings-dialog-tabs-trigger) {
+  border-color: var(--settings-border);
+}
+
+.settings-dialog-root .text-foreground {
+  color: var(--settings-foreground);
+}
+
+.settings-dialog-root .text-muted-foreground {
+  color: var(--settings-muted-foreground);
+}
+
+.settings-dialog-root .settings-dialog-tabs-list {
+  border: 1px solid var(--settings-border);
+  background: var(--settings-muted);
+  box-shadow: none;
+}
+
+.settings-dialog-root .settings-dialog-tabs-trigger {
+  color: var(--settings-muted-foreground);
+}
+
+.settings-dialog-root .settings-dialog-tabs-trigger:hover {
+  background: var(--settings-surface-light);
+  color: var(--settings-foreground);
+}
+
+.settings-dialog-root .settings-dialog-tabs-trigger[data-state="active"] {
+  background: var(--settings-surface);
+  color: var(--settings-accent);
+  box-shadow: inset 0 -2px 0 var(--settings-accent);
+}
+
+.settings-theme-control {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.settings-two-column-grid > * { height: 100%; }
+
+.settings-rule-remove-button.settings-rule-remove-button {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--nn-radius-tag);
+}
+
+.settings-dialog-actions {
+  position: absolute;
+  right: 0;
+  left: 0;
+  top: calc(100% + 12px);
+  display: flex;
+  height: 28px;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-family-mono);
+  pointer-events: auto;
+}
+
+.settings-dialog-action {
+  display: inline-flex;
+  min-width: 0;
+  min-height: 0;
+  height: 28px;
+  align-items: center;
+  border: 0;
+  border-radius: var(--nn-radius-control);
+  background: transparent;
+  cursor: pointer;
+  font: var(--nn-font-heading);
+  font-weight: var(--nn-weight-bold);
+  letter-spacing: 0;
+  padding: 0 2px;
+  white-space: nowrap;
+}
+
+.settings-dialog-action-close {
+  color: var(--settings-chrome-close);
+}
+
+.settings-dialog-action-save {
+  color: var(--settings-chrome-save);
+}
+
+.settings-dialog-action:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.settings-dialog-action:focus-visible {
+  outline: 2px solid var(--settings-focus-ring);
+  outline-offset: 4px;
+  text-decoration: none;
+}
+
+@media (max-width: 520px) {
+  .settings-dialog-action {
+    font-size: var(--nn-type-section-title-size);
+    line-height: 24px;
+  }
+}
+
+:root[data-theme="dark"] .settings-ui-dialog-content,
+:root[data-theme="dark"] .settings-dialog-root,
+.settings-ui-dialog-content[data-theme="dark"],
+.settings-dialog-root[data-theme="dark"],
+.settings-dialog-shell[data-theme="dark"] {
+  --settings-accent: var(--nn-results-action-accent);
+  --settings-accent-hover: var(--nn-results-action-accent-hover);
+  --settings-accent-foreground: var(--nn-accent-foreground);
+  --settings-chrome-save: color-mix(in oklab, var(--settings-accent) 58%, var(--nn-text-strong));
+  --settings-chrome-close: color-mix(in oklab, var(--nn-warning) 55%, var(--nn-text-strong));
+  --settings-focus-ring: var(--nn-focus-ring);
+  --settings-surface: var(--nn-surface);
+  --settings-surface-light: var(--nn-surface-light);
+  --settings-muted: var(--nn-surface-muted);
+  --settings-foreground: var(--nn-text);
+  --settings-strong: var(--nn-text-strong);
+  --settings-muted-foreground: var(--nn-text-muted);
+  --settings-border: var(--nn-border);
+  --settings-danger: var(--nn-danger-text);
+  --settings-success: var(--nn-success-text);
+  --settings-warning: var(--nn-warning);
+  color-scheme: dark;
+}
+
+.settings-theme-choice {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--settings-border);
+  border-radius: var(--nn-radius-control);
+  background: var(--settings-surface);
+  color: var(--settings-foreground);
+  cursor: pointer;
+  font: inherit;
+  font: var(--nn-font-label);
+  font-weight: var(--nn-weight-semibold);
+  padding: 0 11px;
+}
+
+.settings-theme-choice[data-active="true"] {
+  border-color: var(--settings-accent);
+  background: color-mix(in oklab, var(--settings-accent) var(--nn-alpha-selected), var(--settings-surface));
+  color: var(--settings-strong);
+}
+
+
+:root[data-theme="dark"] .settings-dialog-root .settings-dialog-tabs-trigger[data-state="active"],
+.settings-dialog-root[data-theme="dark"] .settings-dialog-tabs-trigger[data-state="active"] {
+  color: var(--settings-strong);
+}
+
+:root[data-theme="dark"] .start-modal,
+.settings-ui-dialog-content[data-theme="dark"] .start-modal,
+.settings-dialog-root[data-theme="dark"] .start-modal,
+.settings-dialog-shell[data-theme="dark"] .start-modal {
+  --color-text-primary: var(--nn-text);
+  --color-text-strong: var(--nn-text-strong);
+  --color-text-secondary: var(--nn-text-muted);
+  --color-text-tertiary: var(--nn-text-faint);
+  --color-border: var(--nn-border);
+  --color-border-hover: var(--nn-border-hover);
+  --color-surface: var(--nn-surface);
+  --color-surface-light: var(--nn-surface-light);
+  color: var(--nn-text);
+}
+.settings-fit-contract {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+}
+
+.settings-fit-contract > span {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}

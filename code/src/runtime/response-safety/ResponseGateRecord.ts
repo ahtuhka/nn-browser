@@ -1,0 +1,31 @@
+import type { PolicyGuardDecision } from "../contracts/PolicyGuardDecision";
+import type { ResponsePreflightGateRecord } from "./ResponsePreflightGateRecord";
+import type { ResponseSurfaceGateRecord } from "./ResponseSurfaceGateRecord";
+import type { ResumeResolutionGateRecord } from "./ResumeResolutionGateRecord";
+import type { CoverLetterGateRecord } from "./CoverLetterGateRecord";
+import type { NativeTestGateRecord } from "./NativeTestGateRecord";
+import type { SubmitControlGateRecord } from "./SubmitControlGateRecord";
+import type { SubmitEvidenceGateRecord } from "./SubmitEvidenceGateRecord";
+import type { ResponseOutcomeLedgerRecord } from "./ResponseOutcomeLedgerRecord";
+import type { HhPacingEvidence } from "../hh-response-pacing";
+
+export type ResponseGateRecord = {
+  responseGateRecordId: string;
+  sessionId: string;
+  vacancyId: string;
+  gateScope?: "response_flow_preflight" | "final_submit";
+  checkedAt: string;
+  allowed: boolean;
+  gateDecisions: PolicyGuardDecision[];
+  responsePreflightGateRecord?: ResponsePreflightGateRecord;
+  responseSurfaceGateRecord?: ResponseSurfaceGateRecord;
+  resumeResolutionGateRecord?: ResumeResolutionGateRecord;
+  coverLetterGateRecord?: CoverLetterGateRecord;
+  nativeTestGateRecord?: NativeTestGateRecord;
+  submitControlGateRecord?: SubmitControlGateRecord;
+  submitEvidenceGateRecord?: SubmitEvidenceGateRecord;
+  responseOutcomeLedgerRecord?: ResponseOutcomeLedgerRecord;
+  virtualMutationPlanId?: string;
+  pacingEvidence?: HhPacingEvidence;
+  finalReasonCode: string;
+};

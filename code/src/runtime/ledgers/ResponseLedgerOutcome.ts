@@ -1,0 +1,16 @@
+export type ResponseLedgerOutcome =
+  | "planned_only"
+  | "blocked_by_mode"
+  | "blocked_by_capability"
+  | "blocked_by_safety"
+  | "manual_response"
+  | "manually_sendable"
+  | "impossible_to_send"
+  | "already_applied"
+  | "not_sent_by_rule"
+  | "sent_confirmed"
+  | "sent_confirmed_without_letter"
+  | "ambiguous_after_click"
+  | "local_error_before_submit"
+  | "local_error_after_submit"
+  | "parked_global_blocker";

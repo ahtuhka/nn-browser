@@ -1,0 +1,10 @@
+:root {
+  --nn-modal-overlay: var(--nn-overlay);
+  --nn-modal-backdrop-filter: none;
+}
+
+.nn-modal-backdrop {
+  background: var(--nn-modal-overlay);
+  -webkit-backdrop-filter: var(--nn-modal-backdrop-filter);
+  backdrop-filter: var(--nn-modal-backdrop-filter);
+}

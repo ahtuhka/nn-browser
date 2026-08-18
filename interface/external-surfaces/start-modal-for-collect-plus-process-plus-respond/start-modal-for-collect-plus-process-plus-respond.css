@@ -1,0 +1,54 @@
+.smp-boundary-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  max-width: none;
+  gap: 0;
+}
+
+.smp-boundary-cell {
+  padding: 0 28px 28px;
+}
+
+.smp-boundary-cell + .smp-boundary-cell {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.smp-boundary-cell:nth-child(odd) {
+  padding-left: 0;
+}
+
+.smp-boundary-cell:nth-child(even) {
+  border-left: 1px solid var(--smp-border);
+  padding-right: 0;
+}
+
+.smp-boundary-cell:nth-child(n + 3) {
+  border-top: 1px solid var(--smp-border);
+  padding-top: 28px;
+}
+
+.smp-boundary-cell p,
+.smp-boundary-cell li {
+  max-width: none;
+}
+
+.smp-range {
+  width: 100%;
+  accent-color: var(--smp-accent);
+}
+
+.smp-range-legend {
+  display: flex;
+  justify-content: space-between;
+  color: var(--smp-muted);
+  font-size: var(--nn-type-caption-size);
+}
+
+.smp-limit-caption {
+  color: var(--smp-strong) !important;
+  font-weight: 700;
+}
+
+.smp-time-range {
+  max-width: none;
+}

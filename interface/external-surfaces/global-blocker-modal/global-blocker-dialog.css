@@ -1,0 +1,331 @@
+@import "../product-design-system.css";
+
+:root {
+  font-family: var(--nn-font-sans);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* Заливка холста принадлежит отдельной странице-превью этой поверхности, а не
+   любому документу, куда её импортировали. Раньше правило было глобальным: App.tsx
+   тянет GlobalBlockerDialog, тот тянет этот файл — и голое `body` перекрашивало
+   холст кокпита в --nn-surface-muted, отменяя и цвет фона, и бумажное зерно
+   (сокращённая запись `background` сбрасывает background-image).
+   .gbm-root есть только в GlobalBlockerModalPreview, так что условие точно
+   отделяет автономную страницу от встроенного диалога. */
+body { margin: 0; }
+body:has(.gbm-root) {
+  background: var(--gbm-panel, var(--nn-surface-muted));
+}
+
+.gbm-root {
+  min-height: 100vh;
+  overflow: hidden;
+  color: var(--gbm-text);
+  font: var(--nn-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.gbm-root *,
+.gbm-layer * { box-sizing: border-box; }
+
+.gbm-root :where(h1, h2, h3, p, ol, ul),
+.gbm-layer :where(h1, h2, h3, p, ol, ul) { margin: 0; }
+
+.gbm-shell {
+  position: fixed;
+  inset: 28px 28px 96px;
+  display: flex;
+  justify-content: space-between;
+  border: 1px solid var(--gbm-border-soft);
+  border-radius: var(--gbm-radius);
+  padding: 18px;
+  background: var(--gbm-panel);
+  color: var(--gbm-muted);
+}
+
+.gbm-shell span {
+  color: var(--gbm-strong);
+  font-weight: var(--nn-weight-semibold);
+}
+
+.gbm-layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--nn-z-dialog);
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 16px;
+  color: var(--gbm-text);
+  font: var(--nn-font-body);
+}
+
+.gbm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--nn-z-backdrop);
+  background: var(--nn-modal-overlay, var(--nn-overlay, rgb(15 23 42 / 32%)));
+  -webkit-backdrop-filter: var(--nn-modal-backdrop-filter);
+  backdrop-filter: var(--nn-modal-backdrop-filter);
+}
+
+.gbm-dialog {
+  position: relative;
+  display: grid;
+  width: min(560px, 100%);
+  max-height: calc(100dvh - 32px);
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid color-mix(in oklab, var(--gbm-border-soft) 76%, transparent);
+  border-radius: var(--nn-radius-dialog);
+  background: var(--gbm-surface);
+  box-shadow: var(--nn-shadow-dialog, 0 20px 56px rgb(15 23 42 / 22%));
+}
+
+.gbm-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.gbm-heading {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  padding: 24px 24px 18px;
+}
+
+.gbm-status-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--gbm-danger) 14%, var(--gbm-surface));
+  color: var(--gbm-danger);
+  font-size: var(--nn-type-headline-size);
+  font-weight: 750;
+  line-height: 1;
+}
+
+.gbm-heading > div {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.gbm-heading h2 {
+  color: var(--gbm-strong);
+  font: var(--nn-font-title);
+  font-size: var(--nn-type-headline-size);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.gbm-heading p {
+  max-width: 52ch;
+  color: var(--gbm-muted);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.gbm-next-step {
+  display: grid;
+  gap: 10px;
+  margin: 0 24px;
+  border: 1px solid color-mix(in oklab, var(--gbm-border-soft) 72%, transparent);
+  border-radius: var(--nn-radius-card);
+  padding: 15px 16px;
+  background: var(--gbm-panel);
+}
+
+.gbm-section-label {
+  color: var(--gbm-strong);
+  font: var(--nn-font-label);
+  font-weight: var(--nn-weight-semibold);
+}
+
+.gbm-step-list {
+  display: grid;
+  gap: 9px;
+  padding: 0;
+  color: var(--gbm-strong);
+  line-height: 1.45;
+  list-style: none;
+}
+
+.gbm-step-list li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: start;
+  gap: 9px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.gbm-step-list li > span:first-child {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--nn-radius-pill);
+  background: color-mix(in oklab, var(--gbm-accent) 14%, var(--gbm-surface));
+  color: var(--gbm-accent);
+  font: var(--nn-font-caption);
+  font-weight: var(--nn-weight-semibold);
+}
+
+.gbm-success-criteria { border-top: 1px solid var(--gbm-border-soft); padding-top: 10px; color: var(--gbm-muted); font: var(--nn-font-caption); line-height: 1.45; }
+.gbm-success-criteria strong { color: var(--gbm-strong); }
+
+.gbm-footer {
+  display: grid;
+  gap: 14px;
+  padding: 18px 24px 22px;
+}
+
+.gbm-helper {
+  display: flex;
+  align-items: center;
+  gap: var(--gbm-space-2);
+  color: var(--gbm-faint);
+  font: var(--nn-font-caption);
+  line-height: 1.4;
+}
+
+/* Пока NN пробует продолжить сам, ожидание должно быть видно: неподвижное окно
+   читается как «всё умерло». */
+.gbm-spinner {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--gbm-border);
+  border-top-color: var(--gbm-accent);
+  border-radius: 999px;
+  animation: gbm-spin 900ms linear infinite;
+}
+
+@keyframes gbm-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gbm-spinner { animation-duration: 2400ms; }
+}
+
+.gbm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+
+.gbm-actions button,
+.gbm-rail button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--nn-control-height);
+  border: 1px solid var(--gbm-border);
+  border-radius: var(--nn-radius-pill);
+  padding: 8px 16px;
+  background: var(--gbm-surface);
+  color: var(--gbm-strong);
+  cursor: pointer;
+  font: var(--nn-font-label);
+  font-weight: var(--nn-weight-semibold);
+  text-align: center;
+  transition: background-color var(--nn-motion-base), border-color var(--nn-motion-base), color var(--nn-motion-base), transform var(--nn-motion-base);
+}
+
+.gbm-actions .gbm-quiet { margin-right: auto; }
+
+.gbm-actions button:hover,
+.gbm-rail button:hover,
+.gbm-rail button[data-active="true"] {
+  border-color: color-mix(in oklab, var(--gbm-accent) 72%, var(--gbm-border));
+  background: color-mix(in oklab, var(--gbm-accent) 7%, var(--gbm-surface));
+  color: var(--gbm-accent);
+}
+
+.gbm-actions button:active:not(:disabled),
+.gbm-rail button:active:not(:disabled) { transform: scale(.97); }
+
+.gbm-actions button:focus-visible,
+.gbm-rail button:focus-visible {
+  outline: 2px solid var(--nn-focus-ring);
+  outline-offset: 2px;
+}
+
+.gbm-actions .gbm-primary {
+  border-color: var(--gbm-accent-fill);
+  background: var(--gbm-accent-fill);
+  color: var(--gbm-accent-foreground);
+}
+
+.gbm-actions .gbm-primary:hover {
+  border-color: var(--gbm-accent-fill-hover);
+  background: var(--gbm-accent-fill-hover);
+  color: var(--gbm-accent-foreground);
+}
+
+.gbm-actions .gbm-primary:disabled {
+  cursor: default;
+  opacity: .48;
+}
+
+.gbm-rail {
+  position: fixed;
+  right: 18px;
+  bottom: 16px;
+  left: 18px;
+  z-index: var(--nn-z-dialog);
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  border: 1px solid var(--gbm-border);
+  border-radius: var(--gbm-radius);
+  padding: 9px;
+  background: color-mix(in oklab, var(--gbm-surface) 96%, transparent);
+}
+
+.gbm-rail button {
+  min-height: var(--nn-control-height-sm);
+  flex: 0 0 auto;
+  color: var(--gbm-muted);
+  font: var(--nn-font-caption);
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .gbm-layer { padding: 8px; }
+  .gbm-dialog { max-height: calc(100dvh - 16px); border-radius: var(--nn-radius-card); }
+  .gbm-heading { padding: 20px 18px 16px; }
+  .gbm-next-step { margin-inline: 18px; }
+  .gbm-footer { padding: 16px 18px 18px; }
+  .gbm-actions { display: grid; grid-template-columns: 1fr; }
+  .gbm-actions .gbm-quiet { margin-right: 0; }
+}
+
+:root[data-theme="dark"] .gbm-root,
+:root[data-theme="dark"] .gbm-layer {
+  --gbm-text: var(--nn-text);
+  --gbm-strong: var(--nn-text-strong);
+  --gbm-muted: var(--nn-text-muted);
+  --gbm-faint: var(--nn-text-faint);
+  --gbm-border: var(--nn-border);
+  --gbm-border-soft: var(--nn-border-soft);
+  --gbm-panel: var(--nn-surface-muted);
+  --gbm-surface: var(--nn-surface);
+  --gbm-danger: var(--nn-danger);
+}

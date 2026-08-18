@@ -1,0 +1,67 @@
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "es2023",
+    "lib": [
+      "ES2023",
+      "DOM"
+    ],
+    "module": "esnext",
+    "types": [
+      "vite/client"
+    ],
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitReturns": true,
+    "paths": {
+      "@settings-dialog/model": [
+        "./external-surfaces/settings-dialog/settingsDialogModel.ts"
+      ],
+      "@settings-dialog": [
+        "./external-surfaces/settings-dialog/SettingsDialog.tsx"
+      ],
+      "@journal-surface-v2/model": [
+        "./external-surfaces/journal-surface-v2/journal-model.ts"
+      ],
+      "@journal-surface-v2": [
+        "./external-surfaces/journal-surface-v2/journal-surface-v2.main.tsx"
+      ],
+      "@global-blocker/model": [
+        "./external-surfaces/global-blocker-modal/GlobalBlockerDialogModel.ts"
+      ],
+      "@global-blocker": [
+        "./external-surfaces/global-blocker-modal/GlobalBlockerDialog.tsx"
+      ],
+      "@start-modal/collect-plus-process-plus-respond": [
+        "./external-surfaces/start-modal-for-collect-plus-process-plus-respond/StartModalForCollectPlusProcessPlusRespond.tsx"
+      ],
+      "@start-modal/collect-plus-process": [
+        "./external-surfaces/start-modal-for-collect-plus-process/StartModalForCollectPlusProcess.tsx"
+      ],
+      "@start-modal/collect": [
+        "./external-surfaces/start-modal-for-collect/StartModalForCollect.tsx"
+      ],
+      "@cockpit-ui/*": [
+        "./src/shared-ui/*"
+      ],
+      "@/*": [
+        "./src/shared-ui/*"
+      ]
+    },
+    "strict": true,
+    "ignoreDeprecations": "6.0"
+  },
+  "include": [
+    "src",
+    "external-surfaces"
+  ]
+}

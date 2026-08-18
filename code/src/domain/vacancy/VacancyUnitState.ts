@@ -1,0 +1,26 @@
+export const VACANCY_UNIT_STATES = [
+  "discovered",
+  "duplicate_representative",
+  "duplicate_skipped_by_policy",
+  "duplicate_shared_letter_member",
+  "locally_filtered",
+  "terminal_before_ai",
+  "queued_for_ai",
+  "ai_processing",
+  "route_good",
+  "route_meh",
+  "route_bad",
+  "route_meh_excluded",
+  "letter_ready",
+  "response_queued",
+  "response_in_progress",
+  "sent_confirmed",
+  "sent_confirmed_without_letter",
+  "already_applied",
+  "manually_sendable",
+  "impossible_to_send",
+  "local_error_before_submit",
+  "local_error_after_submit",
+] as const;
+
+export type VacancyUnitState = (typeof VACANCY_UNIT_STATES)[number];
